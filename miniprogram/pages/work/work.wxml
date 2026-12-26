@@ -1,0 +1,176 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page work-page">
+  <view class="zxl-card hero-card">
+    <view class="hero-greeting">{{greeting}}</view>
+    <view class="hero-name-row">
+      <text class="hero-name">{{displayName}}</text>
+      <view wx:if="{{!signedIn}}" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="hero-login-pill liquid-control" bindtap="goLogin">登录同步 ›</view>
+    </view>
+
+    <view class="term-progress-head">
+      <text class="term-progress-text">{{termSummary}}</text>
+      <text class="term-progress-pct">{{termPercent}}%</text>
+    </view>
+    <view class="zxl-bar term-bar"><view class="zxl-bar-in" style="width:{{termPercent}}%"></view></view>
+
+    <!-- 三栏实时核心指标 -->
+    <view class="hero-metrics">
+      <view class="hero-metric" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-section="academic" bindtap="selectSection">
+        <text class="hm-val">{{gpa === null ? '—' : gpa}}</text>
+        <text class="hm-lbl">平均绩点</text>
+      </view>
+      <view class="hero-metric" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-section="agenda" bindtap="selectSection">
+        <text class="hm-val">{{signedIn && !loading && eval ? evalPendingCount : '—'}}</text>
+        <text class="hm-lbl">待评教</text>
+      </view>
+      <view class="hero-metric" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-section="agenda" bindtap="selectSection">
+        <text class="hm-val {{nextExamLabel !== '—' ? 'hm-accent' : ''}}">{{nextExamLabel}}</text>
+        <text class="hm-lbl">下场考试</text>
+      </view>
+    </view>
+
+
+  </view>
+
+  <view class="work-tabs zxl-tabs">
+    <view class="zxl-tab {{section === 'academic' ? 'zxl-tab-on' : ''}}" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-section="academic" bindtap="selectSection">学业</view>
+    <view class="zxl-tab {{section === 'agenda' ? 'zxl-tab-on' : ''}}" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-section="agenda" bindtap="selectSection">考试与评教</view>
+    <view class="zxl-tab {{section === 'services' ? 'zxl-tab-on' : ''}}" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-section="services" bindtap="selectSection">校园工具</view>
+  </view>
+  <view wx:if="{{error && section !== 'services'}}" class="zxl-err">{{error}}</view>
+  <view wx:if="{{section === 'services'}}" class="work-section">
+    <view class="sec-head"><text class="sec-title">校园服务</text></view>
+    <view class="zxl-card service-card">
+    <view class="quick-services">
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:for="{{quickServices}}" wx:key="id" class="qs-item" data-url="{{item.url}}" bindtap="openUrl">
+        <view class="qs-icon liquid-control" aria-hidden="true">
+          <image class="ui-icon ui-icon-sm" src="{{item.icon}}" mode="aspectFit" />
+        </view>
+        <text class="qs-title">{{item.title}}</text>
+        <text class="qs-sub">{{item.sub}}</text>
+      </view>
+    </view>
+    </view>
+    <view class="sec-head"><text class="sec-title">日程与设置</text></view>
+    <view class="zxl-card auto-center">
+      <view hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="ac-row" data-url="/pages/reminder/reminder" bindtap="openUrl"><text class="ac-title">课前与考试提醒</text><text class="ac-status">›</text></view>
+      <view hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="ac-row" data-url="/pages/zxl-tasks/zxl-tasks" bindtap="openUrl"><text class="ac-title">活动自动化设置</text><text class="ac-status">›</text></view>
+    </view>
+  <view class="zxl-card profile-strip">
+    <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="profile-left" data-url="/pages/me/me" bindtap="openUrl">
+      <view class="profile-icon-wrap" aria-hidden="true">
+        <image class="ui-icon ui-icon-sm" src="/assets/icons/user.svg" mode="aspectFit" />
+      </view>
+      <text class="profile-label">我的名片与设置</text>
+    </view>
+    <picker mode="selector" range="{{campusLabels}}" value="{{campus === 'huaxi' ? 1 : 0}}" bindchange="onCampusChange">
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="campus-pill liquid-control">{{campus === 'huaxi' ? '花溪校区 ▾' : '两江校区 ▾'}}</view>
+    </picker>
+  </view>
+
+  <view class="local-tools-row">
+    <view hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:for="{{tools}}" wx:key="id" class="local-tool-pill liquid-control" data-id="{{item.id}}" bindtap="openTool">{{item.zh}}</view>
+  </view>
+  </view>
+  <view wx:elif="{{!signedIn}}" class="zxl-card empty-state">
+    <view class="zxl-empty-icon-wrap" aria-hidden="true">
+      <image class="ui-icon ui-icon-lg" src="/assets/icons/user.svg" mode="aspectFit" />
+    </view>
+    <view class="empty-title">登录查看教务数据</view>
+    <view class="empty-copy">登录校园服务后可查看成绩、考试安排和一键评教。</view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn-sm empty-cta" bindtap="goLogin">立即登录同步</button>
+  </view>
+  <view wx:elif="{{section === 'academic'}}" class="work-section">
+    <view class="sec-head"><text class="sec-title">学业情况</text> <text class="sec-meta">来自教务系统</text></view>
+    <view wx:if="{{loading && grades.length === 0}}" class="zxl-card zxl-skeleton-card" aria-busy="true">
+      <view class="zxl-skeleton-row">
+        <view class="glass-skeleton skeleton-title"></view>
+        <view class="glass-skeleton skeleton-pill"></view>
+      </view>
+      <view class="glass-skeleton skeleton-line"></view>
+      <view class="glass-skeleton skeleton-line mid"></view>
+      <view class="glass-skeleton skeleton-line short"></view>
+    </view>
+    <view wx:elif="{{grades.length === 0}}" class="zxl-card empty-state">
+      <view class="zxl-empty-icon-wrap" aria-hidden="true">
+        <image class="ui-icon ui-icon-lg" src="/assets/icons/inbox.svg" mode="aspectFit" />
+      </view>
+      <view class="empty-title">{{error ? '暂时无法确认成绩' : '还没有成绩记录'}}</view>
+      <view class="empty-copy">{{error ? '下拉或点击下方按钮重试；也可以先看缓存。' : '学校公布成绩后，可下拉刷新查看。'}}</view>
+      <button hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn-sm ghost empty-cta" bindtap="onPullDownRefresh">重新同步</button>
+    </view>
+    <view wx:else class="zxl-card academic-card">
+      <view wx:if="{{fromCache}}" class="cache-bar">
+        <text>{{cacheNote}} · 当前为离线缓存</text>
+        <text class="cache-retry" bindtap="onPullDownRefresh">立即同步 ›</text>
+      </view>
+      <view wx:if="{{statCards.length}}" class="stat-grid">
+        <view wx:for="{{statCards}}" wx:key="label" class="stat-pill">
+          <text class="stat-val">{{item.value}}</text>
+          <text class="stat-label">{{item.label}}</text>
+        </view>
+      </view>
+      <view wx:if="{{creditRows.length}}" class="credit-list">
+        <view wx:for="{{creditRows}}" wx:key="label" class="zxl-row">
+          <text class="zxl-key">{{item.label}}</text>
+          <text class="zxl-value {{item.done ? 'credit-ok' : ''}}">{{item.earned}} / {{item.required}}</text>
+        </view>
+      </view>
+
+      <scroll-view wx:if="{{gradeTerms.length > 1}}" scroll-x class="term-filter" enhanced show-scrollbar="{{false}}">
+        <view class="term-filter-inner">
+          <view hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:for="{{gradeTerms}}" wx:key="*this" class="term-chip liquid-control {{selectedTerm === item ? 'active' : ''}}" data-term="{{item}}" bindtap="selectTerm">{{item}}</view>
+        </view>
+      </scroll-view>
+
+      <view class="grade-list">
+        <view wx:for="{{visibleGrades}}" wx:key="course" class="grade-row">
+          <view class="grade-main">
+            <text class="grade-name">{{item.course}}</text>
+            <text class="grade-meta">{{item.credit}} 学分{{item.term ? ' · ' + item.term : ''}}{{item.nature ? ' · ' + item.nature : ''}}</text>
+          </view>
+          <text class="zxl-pill {{item.level === 'fail' ? 'danger' : item.level === 'pass' ? 'neutral' : 'ok'}}">{{item.score === 0 ? '0' : (item.score || item.status || '—')}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{filteredGrades.length > 6}}" hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="expand-btn" bindtap="toggleGradesExpand">
+        {{gradesExpanded ? '收起部分成绩 ▴' : '展开全部 ' + filteredGrades.length + ' 门成绩 ▾'}}
+      </view>
+    </view>
+
+  </view>
+  <view wx:else class="work-section">
+    <!-- 考试安排 -->
+    <view class="sec-block">
+      <view class="sec-head">
+        <text class="sec-title">考试安排</text>
+        <text class="sec-meta">共 {{examList.length}} 场</text>
+      </view>
+      <view class="zxl-card compact-list-card">
+        <view wx:if="{{!examList.length}}" class="empty-copy">{{loading ? '正在同步考试安排…' : (error ? '暂时无法确认考试安排' : '暂无考试安排')}}</view>
+        <view wx:for="{{examList}}" wx:key="course" class="grade-row">
+          <view class="grade-main">
+            <text class="grade-name">{{item.course}}</text>
+            <text class="grade-meta">{{item.when}} · {{item.place}}</text>
+          </view>
+          <text class="zxl-pill {{item.past ? 'neutral' : item.soon ? 'danger' : 'accent'}}">{{item.left}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 教学评价 -->
+    <view class="sec-block">
+      <view class="sec-head">
+        <text class="sec-title">教学评价</text>
+        <text class="sec-meta">{{eval && eval.available ? '有 ' + eval.topics.length + ' 项待评' : '暂无待评课程'}}</text>
+      </view>
+      <view class="zxl-card eval-card">
+        <view class="eval-copy">
+          <view class="eval-title">{{eval && eval.available ? '检测到 ' + eval.topics.length + ' 门课程待评教' : '当前没有待评课程'}}</view>
+          <view class="zxl-hint" style="margin-top:6rpx">{{eval && eval.available ? '确认后将以本人名义一键提交评价' : '学校开放评教窗口后会自动同步到这里'}}</view>
+        </view>
+        <button wx:if="{{eval && eval.available}}" hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn-sm" disabled="{{evalBusy}}" bindtap="submitEval">{{evalBusy ? '提交中…' : '一键评教'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

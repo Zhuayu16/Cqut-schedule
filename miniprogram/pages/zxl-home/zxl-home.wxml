@@ -1,0 +1,52 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="page">
+  <view class="head">
+    <view class="who">
+      <text class="name">{{signedIn ? (nickname || '已登录') : '未登录'}}</text>
+      <text class="sid">{{signedIn ? maskedId : '登录后可同步课表与校园码'}}</text>
+    </view>
+    <text wx:if="{{signedIn}}" class="logout" bindtap="doLogout">退出</text>
+    <text wx:else class="logout" bindtap="goLogin">登录</text>
+  </view>
+
+  <view wx:if="{{!signedIn}}" class="empty" bindtap="goLogin">
+    <text class="empty-t">点这里登录</text>
+    <text class="empty-s">使用统一身份认证账号，仅本机保存会话</text>
+  </view>
+
+  <block wx:else>
+    <view class="card">
+      <view class="card-head">
+        <text class="card-t">{{weekLabel || '课表'}}</text>
+        <text class="card-s">{{todayLabel}}</text>
+      </view>
+
+      <view wx:if="{{phase === 'loading'}}" class="ph">正在同步课表…</view>
+      <view wx:elif="{{phase === 'error'}}" class="ph err">
+        <text>{{error}}</text>
+        <text class="retry" bindtap="onPullDownRefresh">重试</text>
+      </view>
+      <view wx:elif="{{classes.length === 0}}" class="ph">今天没有课，好好休息</view>
+      <view wx:else class="list">
+        <view wx:for="{{classes}}" wx:key="id" class="item {{item.now ? 'item-now' : ''}}">
+          <view class="time">{{item.time}}</view>
+          <view class="body">
+            <text class="course">{{item.course}}</text>
+            <text class="meta">{{item.room}}{{item.teacher ? ' · ' + item.teacher : ''}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{conflicts > 0}}" class="warn">检测到 {{conflicts}} 处课程时间冲突</view>
+    </view>
+
+    <view class="grid">
+      <view wx:for="{{features}}" wx:key="key" class="cell {{item.soon ? 'cell-soon' : ''}}"
+            data-item="{{item}}" bindtap="goFeature">
+        <text class="cell-t">{{item.title}}</text>
+        <text class="cell-s">{{item.desc}}</text>
+        <text wx:if="{{item.soon}}" class="badge">接入中</text>
+      </view>
+    </view>
+  </block>
+</view>

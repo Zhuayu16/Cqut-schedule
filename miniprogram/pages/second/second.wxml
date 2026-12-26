@@ -1,0 +1,447 @@
+<page-meta page-style="{{themePageStyle}}" />
+<template name="mineTimeline">
+  <view class="activity-timeline">
+    <view wx:for="{{items}}" wx:key="id" class="timeline-entry {{item.dueSummary ? 'timeline-due' : ''}}">
+      <view class="timeline-main" data-id="{{item.id}}" bindtap="toggleMineActivity"
+        hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">
+        <view class="timeline-date">
+          <text class="timeline-day">{{item.day || '—'}}</text>
+          <text wx:if="{{item.month}}" class="timeline-month">{{item.month}}</text>
+        </view>
+        <view class="timeline-body">
+          <view class="timeline-title">{{item.title}}</view>
+          <view wx:if="{{item.caption}}" class="timeline-caption">{{item.caption}}</view>
+          <view wx:if="{{item.badge || item.dueSummary}}" class="timeline-tags">
+            <text wx:if="{{item.badge && item.badge !== '—'}}" class="timeline-status tone-{{item.tone}}">{{item.badge}}</text>
+            <text wx:if="{{item.dueSummary}}" class="timeline-status timeline-warning">待交总结</text>
+          </view>
+        </view>
+        <text class="timeline-arrow">{{expandedId === item.id ? '⌃' : '›'}}</text>
+      </view>
+      <view wx:if="{{expandedId === item.id}}" class="timeline-expanded">
+        <view wx:if="{{item.time}}">活动时间 · {{item.time}}</view>
+        <view wx:if="{{item.place}}">活动地点 · {{item.place}}</view>
+        <view wx:if="{{!item.time && !item.place}}">暂无更多活动信息</view>
+        <view wx:if="{{item.canCancel}}" class="timeline-actions">
+          <button size="mini" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-danger" data-id="{{item.id}}" data-title="{{item.title}}" disabled="{{cancelBusy === item.id}}" catchtap="cancelMine">{{cancelBusy === item.id ? '取消中…' : '取消报名'}}</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+<view class="wrap">
+  <view wx:if="{{!signedIn}}" class="card empty-card">
+    <view class="card-title">学校第二课堂</view>
+    <view class="card-hint">登录后，这里会显示真实的活封面、分类筛选、一键报名与学分进度。</view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn" bindtap="goLogin">登录账号</button>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn ghost" style="margin-top:16rpx" bindtap="copyPortal">复制学校入口链接</button>
+  </view>
+
+  <block wx:else>
+    <!-- 顶部液态玻璃三段切换（带物理滑行透明玻璃透镜） -->
+    <view class="tabs">
+      <view class="tab-lens {{themeEffects ? 'with-spring' : ''}}" style="transform:translateX({{tab === 'mine' ? '100%' : '0%'}})"></view>
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="tab {{tab === 'find' ? 'tab-on' : ''}}" data-tab="find" bindtap="switchTab">发现活动</view>
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="tab {{tab === 'mine' ? 'tab-on' : ''}}" data-tab="mine" bindtap="switchTab">我的二课</view>
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="tab tab-auto" bindtap="openAuto">活动管理</view>
+    </view>
+
+    <view wx:if="{{error}}" class="err-bar">{{error}}</view>
+<view wx:if="{{needRelogin}}" class="relogin-bar">
+  <text>学校会话已失效，登录一次即可恢复</text>
+  <button size="mini" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-danger" bindtap="reloginNow">重新登录</button>
+</view>
+
+    <!-- 发现活动 -->
+    <block wx:if="{{tab === 'find'}}">
+      <!-- 分类计数横向胶囊栏 -->
+      <scroll-view wx:if="{{categoryChips.length > 1}}" scroll-x class="cat-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="cat-row">
+          <view hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:for="{{categoryChips}}" wx:key="key" class="cat-chip liquid-control {{selectedCategory === item.key ? 'active' : ''}}" data-cat="{{item.key}}" bindtap="selectCategory">
+            <text class="cat-name">{{item.label}}</text>
+            <text class="cat-count">{{item.count}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 排序 + 只看报名中 -->
+      <view wx:if="{{activities.length > 0}}" class="toolbar">
+        <view class="sort-group">
+          <view hover-start-time="0" hover-stay-time="140" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="sort-item {{sortBy === 'time' ? 'on' : ''}}" data-sort="time" bindtap="changeSort">最近开始</view>
+          <view hover-start-time="0" hover-stay-time="140" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="sort-item {{sortBy === 'points' ? 'on' : ''}}" data-sort="points" bindtap="changeSort">积分最高</view>
+        </view>
+        <view hover-start-time="0" hover-stay-time="140" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="only-open {{onlyOpen ? 'checked' : ''}}" bindtap="toggleOnlyOpen">
+          <view class="only-circle"><text wx:if="{{onlyOpen}}" class="only-tick">✓</text></view>
+          <text>只看报名中</text>
+        </view>
+      </view>
+
+      <!-- 液态玻璃快捷自动化条（全功能免费可用） -->
+      <view class="auto-strip liquid-surface">
+        <view class="auto-lead">
+          <image class="ui-icon auto-bolt-icon" src="/assets/icons/bolt.svg" mode="aspectFit" aria-hidden="true" />
+          <text class="auto-label">自动</text>
+        </view>
+        <view hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="auto-pill liquid-control" bindtap="openAuto">抢二课</view>
+        <view hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="auto-pill liquid-control" bindtap="openAuto">签到</view>
+        <view hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="auto-pill liquid-control" bindtap="openAuto">总结</view>
+      </view>
+      <view class="auto-tip">按规则筛选 · 限定对象、比赛等特殊活动默认不自动报名</view>
+
+      <view wx:if="{{loading && activities.length === 0}}" class="list" aria-busy="true">
+        <view class="poster-skeleton liquid-surface">
+          <view class="sk-row">
+            <view class="glass-skeleton skeleton-pill"></view>
+            <view class="glass-skeleton skeleton-pill"></view>
+          </view>
+          <view class="glass-skeleton skeleton-title"></view>
+          <view class="glass-skeleton skeleton-line mid"></view>
+          <view class="sk-row">
+            <view class="glass-skeleton skeleton-line short"></view>
+            <view class="glass-skeleton skeleton-pill"></view>
+          </view>
+        </view>
+        <view class="poster-skeleton liquid-surface">
+          <view class="sk-row">
+            <view class="glass-skeleton skeleton-pill"></view>
+            <view class="glass-skeleton skeleton-pill"></view>
+          </view>
+          <view class="glass-skeleton skeleton-title"></view>
+          <view class="glass-skeleton skeleton-line mid"></view>
+        </view>
+      </view>
+      <view wx:elif="{{filteredActivities.length === 0 && !error}}" class="card empty-guide-card">
+        <view class="empty-guide-icon" aria-hidden="true">
+          <image class="ui-icon ui-icon-lg" src="/assets/icons/inbox.svg" mode="aspectFit" />
+        </view>
+        <view class="empty-guide-title">{{activities.length ? '当前筛选条件下暂无活动' : '暂时没有可报名的活动'}}</view>
+        <view class="empty-guide-desc">{{activities.length ? '试试切换全部分类或关闭“只看报名中”' : '学校发布新活动后会在这里同步展示'}}</view>
+        <button wx:if="{{activities.length}}" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn ghost empty-guide-btn" bindtap="resetFilters">清空筛选条件</button>
+        <button wx:else hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn ghost empty-guide-btn" bindtap="refreshNow">重新刷新</button>
+      </view>
+      <view wx:else class="list">
+        <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:for="{{filteredActivities}}" wx:key="id" class="poster-card {{item.cover ? 'has-cover' : 'no-cover'}}" data-id="{{item.id}}" bindtap="openDetail">
+          <image wx:if="{{item.cover}}" class="poster-bg" src="{{item.cover}}" mode="aspectFill" lazy-load />
+          <view class="poster-scrim {{item.cover ? 'scrim-dark' : 'scrim-glass'}}"></view>
+          <view class="poster-inner">
+            <view class="poster-top">
+              <text class="poster-cat">{{item.categoryShort}}</text>
+              <text wx:if="{{item.points > 0}}" class="poster-pts">{{item.points}} 分值</text>
+            </view>
+            <view class="poster-body">
+              <view class="poster-title">{{item.title}}</view>
+              <view class="poster-time">
+                <image class="ui-icon poster-inline-icon" src="{{item.cover ? '/assets/icons/clock-light.svg' : '/assets/icons/clock.svg'}}" mode="aspectFit" aria-hidden="true" />
+                <text>{{item.activityRange || item.timeText}}</text>
+              </view>
+              <view wx:if="{{item.special}}" class="poster-special">
+                <image class="ui-icon poster-inline-icon" src="{{item.cover ? '/assets/icons/shield-light.svg' : '/assets/icons/shield-warn.svg'}}" mode="aspectFit" aria-hidden="true" />
+                <text>特殊活动 · 默认不自动报名</text>
+              </view>
+            </view>
+            <view class="poster-foot">
+              <text class="poster-org">{{item.organizer || '主办方待定'}}</text>
+              <view class="poster-tags">
+                <text class="mode-tag">{{item.modeLabel}}</text>
+                <view wx:if="{{item.canApply}}" hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="phase-cta phase-{{item.phase}}" data-id="{{item.id}}" catchtap="startSignup">{{item.phaseLabel}}</view>
+                <text wx:else class="phase-cta phase-{{item.phase}}">{{item.phaseLabel}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{updated}}" class="foot-note">{{updated}} · 下拉刷新</view>
+    </block>
+
+    <!-- 我的二课 -->
+    <block wx:else>
+      <view wx:if="{{credit}}" class="card mine-credit-card">
+        <view class="credit-head">
+          <text class="card-title">二课积分</text>
+          <button wx:if="{{credit.rows.length}}" size="mini" class="btn-secondary credit-detail" bindtap="openTranscript" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">明细 ›</button>
+        </view>
+        <view class="credit-total">
+          <view class="credit-total-left">
+            <text class="credit-total-num">{{credit.earned}}</text>
+            <text class="credit-total-unit">分</text>
+          </view>
+          <view wx:if="{{creditRadar && creditRadar.topLabel}}" class="credit-lead-pill">{{creditRadar.topLabel}}领先</view>
+        </view>
+        <view wx:if="{{creditRadar}}" class="credit-radar-wrap" bindtap="openTranscript">
+          <canvas type="2d" id="creditRadar" class="credit-radar-canvas"></canvas>
+        </view>
+        <view wx:if="{{credit.rows.length}}" class="credit-grid">
+          <view wx:for="{{credit.rows}}" wx:key="key" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="credit-cell" data-key="{{item.key}}" bindtap="openTranscript">
+            <view class="credit-cell-row">
+              <text class="credit-cell-label">{{item.label}}</text>
+              <text class="credit-cell-value">{{item.earned}}</text>
+            </view>
+            <view wx:if="{{item.percent != null}}" class="credit-bar"><view class="credit-bar-in" style="width:{{item.percent}}%"></view></view>
+          </view>
+        </view>
+      </view>
+      <view wx:elif="{{loading}}" class="card mine-credit-card mine-credit-skeleton" aria-busy="true">
+        <view class="credit-head">
+          <text class="card-title">二课积分</text>
+          <view class="hero-sk hero-sk-pill"></view>
+        </view>
+        <view class="credit-total">
+          <view class="hero-sk hero-sk-num"></view>
+          <view class="hero-sk hero-sk-pill"></view>
+        </view>
+        <view class="hero-sk-radar-wrap">
+          <view class="hero-sk hero-sk-radar"></view>
+        </view>
+        <view class="credit-grid">
+          <view class="hero-sk hero-sk-cell"></view>
+          <view class="hero-sk hero-sk-cell"></view>
+          <view class="hero-sk hero-sk-cell"></view>
+        </view>
+      </view>
+      <view wx:elif="{{creditNote}}" class="hint-line">{{creditNote}}</view>
+
+      <!-- 统计（可点击直达对应筛选） -->
+      <view class="stat-card">
+        <view class="stat-cell" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-filter="all" bindtap="selectMineFilter">
+          <text class="stat-num">{{stats.joined}}</text>
+          <text class="stat-label">参与活动</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-cell" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-filter="all" bindtap="selectMineFilter">
+          <text class="stat-num">{{stats.completed}}</text>
+          <text class="stat-label">已完成</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-cell" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-filter="summary" bindtap="selectMineFilter">
+          <text class="stat-num {{stats.pending > 0 ? 'stat-warn' : ''}}">{{stats.pending}}</text>
+          <text class="stat-label">待交总结</text>
+        </view>
+      </view>
+
+      <!-- 待提交总结 -->
+      <view wx:if="{{dueCount}}" class="due-card">
+        <view class="due-head" data-filter="summary" bindtap="selectMineFilter">
+          <view class="due-head-left">
+            <view class="due-icon" aria-hidden="true">
+              <image class="ui-icon ui-icon-sm" src="/assets/icons/edit.svg" mode="aspectFit" />
+            </view>
+            <view>
+              <view class="due-title">{{dueCount}} 个活动待提交总结</view>
+              <view class="due-sub">学校要求提交活动总结，交了并审核通过才算完成</view>
+            </view>
+          </view>
+          <text class="due-arrow">›</text>
+        </view>
+        <view class="due-list">
+          <view wx:for="{{dueRows}}" wx:key="id" class="due-row" data-filter="summary" bindtap="selectMineFilter">
+            <text class="due-row-title">· {{item.title}}</text>
+            <text class="due-badge">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 快捷入口 -->
+      <view class="quick-list">
+        <view class="quick-row" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-filter="checkin" bindtap="selectMineFilter">
+          <image class="ui-icon quick-svg-icon" src="/assets/icons/check-circle.svg" mode="aspectFit" aria-hidden="true" />
+          <text class="quick-title">待签到</text>
+          <text class="quick-count">{{loading && !mine.length ? '—' : checkinCount}}</text>
+          <text class="due-arrow">›</text>
+        </view>
+        <view class="quick-row" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-filter="cancelled" bindtap="selectMineFilter">
+          <image class="ui-icon quick-svg-icon" src="/assets/icons/x-circle.svg" mode="aspectFit" aria-hidden="true" />
+          <text class="quick-title">已取消报名</text>
+          <text class="quick-count">{{loading && !mine.length ? '—' : cancelCount}}</text>
+          <text class="due-arrow">›</text>
+        </view>
+      </view>
+
+      <view class="mine-section">
+        <view class="credit-head mine-heading">
+          <text class="card-title">我的活动</text>
+          <button wx:if="{{mine.length}}" size="mini" class="btn-secondary credit-detail" data-filter="all"
+            bindtap="selectMineFilter" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{mineCursor ? '全部 ' + mine.length + '+' : '全部 ' + mine.length}} ›</button>
+        </view>
+        <view wx:if="{{loading && !mine.length}}" class="card zxl-skeleton-card" aria-busy="true">
+          <view class="glass-skeleton skeleton-title"></view>
+          <view class="glass-skeleton skeleton-line mid"></view>
+          <view class="glass-skeleton skeleton-line short"></view>
+        </view>
+        <view wx:elif="{{!mine.length && !error}}" class="card empty-guide-card">
+          <view class="empty-guide-icon" aria-hidden="true">
+            <image class="ui-icon ui-icon-lg" src="/assets/icons/inbox.svg" mode="aspectFit" />
+          </view>
+          <view class="empty-guide-title">还没有报名记录</view>
+          <view class="empty-guide-desc">在「发现活动」报名参加二课活动后，会在这里按时间轴展示。</view>
+        </view>
+        <template wx:elif="{{minePreview.length}}" is="mineTimeline" data="{{items: minePreview, expandedId: '', cancelBusy: cancelBusy, themeEffects: themeEffects}}" />
+      </view>
+    </block>
+  </block>
+
+  <view wx:if="{{mineOpen}}" class="mask" bindtap="closeMine">
+    <view class="sheet mine-sheet" catchtap="noop">
+      <view class="glass-handle"></view>
+      <view class="credit-head transcript-head">
+        <text class="sheet-title">我的活动</text>
+        <button size="mini" class="btn-plain credit-detail" bindtap="closeMine" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">关闭</button>
+      </view>
+      <view class="mine-sheet-overview">
+        <text>{{mineCursor ? '已载入 ' : ''}}{{mine.length}} 项活动</text>
+        <text wx:if="{{dueCount}}" class="timeline-status timeline-warning">{{dueCount}} 项待交总结</text>
+      </view>
+      <view class="mine-filter">
+        <button class="{{mineFilter === 'all' ? 'btn-primary' : 'btn-secondary'}}" data-filter="all" bindtap="selectMineFilter" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">全部</button>
+        <button class="{{mineFilter === 'summary' ? 'btn-primary' : 'btn-secondary'}}" data-filter="summary" bindtap="selectMineFilter" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">待交总结</button>
+        <button class="{{mineFilter === 'checkin' ? 'btn-primary' : 'btn-secondary'}}" data-filter="checkin" bindtap="selectMineFilter" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">待签到</button>
+        <button wx:if="{{cancelCount || mineFilter === 'cancelled'}}" class="{{mineFilter === 'cancelled' ? 'btn-primary' : 'btn-secondary'}}" data-filter="cancelled" bindtap="selectMineFilter" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">已取消</button>
+      </view>
+      <scroll-view scroll-y class="mine-scroll">
+        <template wx:if="{{mineVisible.length}}" is="mineTimeline" data="{{items: mineVisible, expandedId: mineExpandedId, cancelBusy: cancelBusy, themeEffects: themeEffects}}" />
+        <view wx:else class="ph">{{mineCursor ? '已载入的记录中没有此类活动' : '当前分类没有活动'}}</view>
+        <view wx:if="{{mineMoreError}}" class="err-bar">{{mineMoreError}}</view>
+        <button wx:if="{{mineCursor}}" size="mini" class="btn-secondary mine-load-more" bindtap="loadMoreMine"
+          loading="{{mineMoreLoading}}" disabled="{{mineMoreLoading || loading}}" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">加载更多</button>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view wx:if="{{transcriptOpen && credit}}" class="mask" bindtap="closeTranscript">
+    <view class="sheet transcript-sheet" catchtap="noop">
+      <view class="glass-handle"></view>
+      <view class="credit-head transcript-head">
+        <text class="sheet-title">第二课堂成绩单</text>
+        <button size="mini" class="btn-plain credit-detail" bindtap="closeTranscript" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">关闭</button>
+      </view>
+      <scroll-view scroll-y class="transcript-scroll">
+        <view class="transcript-total"><text>累计积分</text><text class="credit-num">{{credit.earned}}<text class="credit-all"> 分</text></text></view>
+        <view wx:for="{{credit.rows}}" wx:for-item="category" wx:key="key" class="transcript-card">
+          <view class="transcript-row" data-key="{{category.key}}" bindtap="toggleCategory"
+            hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">
+            <text>{{category.label}}</text>
+            <text class="transcript-value">{{category.earned}} 分 {{expandedCategory === category.key ? '⌃' : '⌄'}}</text>
+          </view>
+          <progress wx:if="{{category.percent != null}}" percent="{{category.percent}}" activeColor="{{themeColor}}" stroke-width="3" class="transcript-progress" />
+          <view wx:if="{{expandedCategory === category.key}}" class="transcript-activities">
+            <view wx:if="{{!category.activities.length}}" class="item-meta">暂无可关联的活动明细</view>
+            <view wx:for="{{category.activities}}" wx:key="id" class="transcript-activity">
+              <view class="transcript-activity-title">{{item.title}}</view>
+              <view wx:if="{{item.time || item.badge}}" class="item-meta">{{item.time}}{{item.time && item.badge ? ' · ' : ''}}{{item.badge}}</view>
+              <view wx:if="{{item.points != null}}" class="item-meta">{{item.points}} 分</view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 报名验证码弹窗 -->
+  <view wx:if="{{signup.show}}" class="mask" bindtap="closeSignup" catchtouchmove="noop">
+    <view class="sheet signup-sheet" catchtap="noop">
+      <view class="glass-handle"></view>
+      <view class="sheet-title">{{signup.title}}</view>
+      <view class="sheet-hint">请填写图片中的验证码完成报名（点图可刷新）</view>
+      <image wx:if="{{signup.captcha}}" class="captcha" src="{{signup.captcha}}" mode="widthFix" bindtap="refreshCaptcha" />
+      <view class="input-label">图片验证码</view>
+      <input class="code-input" maxlength="12" value="{{signup.input}}" placeholder="输入图中字符" bindinput="onCaptchaInput" bindconfirm="submitSignup" />
+      <view wx:if="{{signup.error}}" class="err-bar">{{signup.error}}</view>
+      <view class="sheet-row">
+        <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn ghost" bindtap="refreshCaptcha" disabled="{{signup.busy}}">换一张</button>
+        <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn" bindtap="submitSignup" disabled="{{signup.busy}}">{{signup.busy ? '提交中…' : '提交报名'}}</button>
+      </view>
+      <view class="sheet-close" bindtap="closeSignup">取消</view>
+    </view>
+  </view>
+
+  <!-- 活动详情液态玻璃抽屉（原生可滚动主体 + 底部常驻操作栏） -->
+  <view wx:if="{{detail.show}}" class="mask" bindtap="closeDetail" catchtouchmove="noop">
+    <view class="sheet detail-sheet" catchtap="noop">
+      <view class="glass-handle"></view>
+      <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="detail-scroll">
+        <view class="detail-hero {{detail.item.cover ? 'has-cover' : 'no-cover'}}">
+          <image wx:if="{{detail.item.cover}}" class="detail-hero-bg" src="{{detail.item.cover}}" mode="aspectFill" />
+          <view class="detail-hero-scrim {{detail.item.cover ? 'scrim-dark' : 'scrim-glass'}}"></view>
+          <view hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="detail-hero-x" aria-label="关闭详情" bindtap="closeDetail">×</view>
+          <view class="detail-hero-content">
+            <view class="detail-hero-badge">{{detail.item.categoryShort}} · {{detail.item.modeLabel}}</view>
+            <view class="detail-hero-title">{{detail.item.title}}</view>
+          </view>
+        </view>
+
+        <!-- 三栏核心指标玻璃卡 -->
+        <view class="metric-strip">
+          <view class="metric-col">
+            <text class="metric-val">{{detail.item.points || 0}}</text>
+            <text class="metric-lbl">积分/学时</text>
+          </view>
+          <view class="metric-divider"></view>
+          <view class="metric-col">
+            <view class="metric-status phase-{{detail.item.phase}}">● {{detail.item.phaseLabel}}</view>
+            <text class="metric-lbl">报名状态</text>
+          </view>
+          <view class="metric-divider"></view>
+          <view class="metric-col">
+            <text class="metric-val metric-sm">{{detail.item.quotaDisplay}}</text>
+            <text class="metric-lbl">名额</text>
+          </view>
+        </view>
+
+        <!-- 双节点时间轴 -->
+        <view class="detail-timeline">
+          <view class="dt-item">
+            <view class="dt-axis">
+              <view class="dt-dot hollow"></view>
+              <view class="dt-line"></view>
+            </view>
+            <text class="dt-key">报名</text>
+            <text class="dt-val">{{detail.item.signupRange || '以官方为准'}}</text>
+          </view>
+          <view class="dt-item">
+            <view class="dt-axis">
+              <view class="dt-dot solid"></view>
+            </view>
+            <text class="dt-key">活动</text>
+            <text class="dt-val">{{detail.item.activityRange || detail.item.timeText}}</text>
+          </view>
+        </view>
+
+        <view class="detail-meta-list">
+          <view class="dm-row">
+            <image class="ui-icon ui-icon-sm" src="/assets/icons/map-pin.svg" mode="aspectFit" aria-hidden="true" />
+            <text class="dm-text">{{detail.item.place || '地点待定'}}</text>
+          </view>
+          <view class="dm-row">
+            <image class="ui-icon ui-icon-sm" src="/assets/icons/building.svg" mode="aspectFit" aria-hidden="true" />
+            <text class="dm-text">{{detail.item.organizer || '主办方待定'}}</text>
+          </view>
+        </view>
+
+        <view class="detail-intro-block">
+          <view class="detail-section-title">活动介绍</view>
+          <view wx:if="{{detail.item.intro}}" class="detail-intro-text">{{detail.item.intro}}</view>
+          <view wx:elif="{{detailLoading}}" class="detail-intro-text">正在加载活动介绍…</view>
+          <view wx:elif="{{!detailError}}" class="detail-intro-text">暂无活动介绍</view>
+          <view wx:if="{{detailError}}" class="detail-intro-hint">{{detailError}}</view>
+          <view class="detail-retry-row">
+            <button wx:if="{{detailError}}" class="btn-secondary detail-retry" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="loadDetail">重试</button>
+            <button wx:if="{{detailNeedVerify}}" class="btn-secondary detail-retry" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="openOfficialApply">打开官方页面</button>
+          </view>
+        </view>
+
+        <view wx:if="{{detail.item.special}}" class="special-note">
+          <image class="ui-icon poster-inline-icon" src="/assets/icons/shield-warn.svg" mode="aspectFit" aria-hidden="true" />
+          <text>特殊活动 · 默认不自动报名，建议手动确认后参加</text>
+        </view>
+        <view class="detail-scroll-pad"></view>
+      </scroll-view>
+
+      <view class="sheet-footer">
+        <view class="sheet-row">
+          <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn ghost" bindtap="openAuto">自动抢报</button>
+          <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{detail.item.canApply}}" class="btn" data-id="{{detail.item.id}}" bindtap="startSignup">立即报名</button>
+          <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:else class="btn ghost" data-id="{{detail.item.id}}" bindtap="handOff">官方入口</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

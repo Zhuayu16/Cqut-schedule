@@ -1,0 +1,51 @@
+@import "../../styles/zxl.wxss";
+
+.logs { margin-top: 16rpx; }
+.log { font-size: 22rpx; color: var(--glass-muted); line-height: 1.9; }
+.draft-box {
+  margin-top: 20rpx;
+  max-height: 46vh;
+  background: var(--glass-field);
+  border: 1rpx solid var(--glass-rim);
+  border-radius: 22rpx;
+  padding: 22rpx;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: var(--glass-text);
+}
+.sheet-row { display: flex; gap: 18rpx; margin-top: 24rpx; }
+
+/* 状态摘要（对齐原程序 hero） */
+.hero-card { background: #16233a; color: #eef3fb; border-radius: 28rpx; padding: 26rpx 28rpx; margin-bottom: 20rpx; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; }
+.hero-title { font-size: 30rpx; font-weight: 600; }
+.hero-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #5c6b83; }
+.hero-dot.on { background: #35d07f; box-shadow: 0 0 12rpx rgba(53,208,127,.8); }
+.hero-state { margin-top: 10rpx; font-size: 24rpx; color: #b9c6da; }
+.hero-meta { margin-top: 14rpx; display: flex; gap: 28rpx; font-size: 22rpx; color: #8fa0bb; }
+.hero-problem { margin-top: 12rpx; font-size: 22rpx; color: #ffb4a8; }
+.hero-warn { margin-top: 12rpx; font-size: 22rpx; color: #ffd28a; }
+
+/* 统计瓦片 */
+.tile-row { display: flex; gap: 16rpx; margin-bottom: 20rpx; }
+.tile { flex: 1; background: #fff; border-radius: 22rpx; padding: 20rpx 0; text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(11,48,142,.06); }
+.tile-val { display: block; font-size: 38rpx; font-weight: 700; color: #172033; }
+.tile-label { display: block; margin-top: 6rpx; font-size: 22rpx; color: #8a97a9; }
+
+/* 事件流 */
+.zxl-chips { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 14rpx 0; }
+.zxl-chip { font-size: 22rpx; padding: 8rpx 22rpx; border-radius: 999rpx; background: #eef3fb; color: #4a5a72; }
+.zxl-chip.on { background: #0b308e; color: #fff; }
+.log-row { display: flex; align-items: center; gap: 12rpx; padding: 10rpx 0; border-bottom: 1rpx solid #f2f5fa; }
+.log-row:last-child { border-bottom: none; }
+.log-time { font-size: 20rpx; color: #9aa7b8; width: 120rpx; }
+.log-kind { font-size: 20rpx; color: #0b308e; background: #eef3fb; border-radius: 8rpx; padding: 2rpx 10rpx; }
+.log-title { flex: 1; font-size: 22rpx; color: #33415a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 自动抢报 */
+.grab-tabs { display: flex; gap: 12rpx; }
+.grab-tab { padding: 8rpx 20rpx; border-radius: 28rpx; background: #eef2fb; color: #3a4a66; font-size: 24rpx; }
+.grab-tab.on { background: #0b308e; color: #fff; }
+.grab-pick { margin-top: 12rpx; padding: 18rpx 20rpx; border-radius: 16rpx; background: #f4f7fd; color: #0b308e; font-size: 26rpx; }
+.captcha-img { width: 100%; margin: 16rpx 0; border-radius: 12rpx; background: #f4f7fd; min-height: 120rpx; }
+.captcha-input { background: #f4f7fd; border-radius: 12rpx; padding: 16rpx 20rpx; margin-bottom: 16rpx; font-size: 30rpx; }

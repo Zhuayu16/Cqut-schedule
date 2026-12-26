@@ -1,0 +1,55 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="theme-page">
+  <view class="card theme-settings">
+    <view class="title">{{isEn ? 'Appearance & Liquid Glass' : '主题与液态玻璃动效'}}</view>
+    <view class="theme-hint">{{isEn ? 'Applies across pages and stays on this device.' : '全页面实时生效，自动保存到当前设备。'}}</view>
+
+    <view class="live-stage" style="background-color:{{customBackground}};background-image:linear-gradient(rgba(15,23,42,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.05) 1px,transparent 1px),radial-gradient(circle at 14% 18%, rgba({{customChannels[0]}},{{customChannels[1]}},{{customChannels[2]}},.28), transparent 52%), radial-gradient(circle at 90% 85%, rgba({{customChannels[0]}},{{customChannels[1]}},{{customChannels[2]}},.20), transparent 52%), linear-gradient(150deg, #fff, {{customBackground}})">
+      <view class="live-glass-card">
+        <view class="live-row">
+          <view class="live-chip" style="background:rgb({{customChannels[0]}},{{customChannels[1]}},{{customChannels[2]}})">{{isEn ? 'Liquid Glass' : '液态玻璃'}}</view>
+          <text class="live-hex">{{customColor}}</text>
+        </view>
+        <view class="live-bar-track">
+          <view class="live-bar-fill" style="background:rgb({{customChannels[0]}},{{customChannels[1]}},{{customChannels[2]}})"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="theme-grid">
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:for="{{themePresets}}" wx:key="id" class="theme-option liquid-control {{appearance.preset === item.id ? 'theme-selected' : ''}}" data-id="{{item.id}}" bindtap="selectTheme" aria-label="{{isEn ? item.en : item.name}}" aria-pressed="{{appearance.preset === item.id}}">
+        <view class="theme-swatch" style="background:{{item.color}}"></view>
+        <text class="theme-name">{{isEn ? item.en : item.name}}</text>
+        <text class="theme-check">{{appearance.preset === item.id ? '✓' : ''}}</text>
+      </button>
+    </view>
+
+    <view class="theme-subtitle">{{isEn ? 'Custom colors' : '自定义配色'}} {{appearance.preset === 'custom' ? '✓' : ''}}</view>
+    <view class="theme-color-preview" style="background:linear-gradient(135deg, rgba({{customChannels[0]}},{{customChannels[1]}},{{customChannels[2]}},.82), rgb({{customChannels[0]}},{{customChannels[1]}},{{customChannels[2]}}))"></view>
+    <view class="theme-slider-row" wx:for="{{customChannels}}" wx:key="index">
+      <text class="channel-label">{{index === 0 ? (isEn ? 'R' : '红') : index === 1 ? (isEn ? 'G' : '绿') : (isEn ? 'B' : '蓝')}}</text>
+      <slider class="theme-slider" min="0" max="255" value="{{item}}" data-channel="{{index}}" activeColor="{{themeColor}}" block-size="20" show-value bindchanging="changeColorChannel" bindchange="changeColorChannel" />
+    </view>
+    <view class="theme-color-row">
+      <text class="color-label">{{isEn ? 'Accent' : '主题色'}}</text>
+      <input class="theme-input" value="{{customColor}}" maxlength="7" placeholder="#7250A1" bindinput="editThemeColor" aria-label="{{isEn ? 'Accent hex color' : '主题颜色值'}}" />
+    </view>
+    <view class="theme-color-row">
+      <text class="color-label">{{isEn ? 'Light background' : '浅色背景'}}</text>
+      <input class="theme-input" value="{{customBackground}}" maxlength="7" placeholder="#F3EFF9" bindinput="editThemeBackground" aria-label="{{isEn ? 'Background hex color' : '背景颜色值'}}" />
+    </view>
+    <view class="tint-row">
+      <view hover-start-time="0" hover-stay-time="140" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:for="{{bgTints}}" wx:key="*this" class="tint-dot {{customBackground === item ? 'tint-active' : ''}}" style="background:{{item}}" data-bg="{{item}}" bindtap="pickBackgroundTint"></view>
+    </view>
+    <view class="theme-hint">{{isEn ? 'Drag sliders, pick a light tint, or enter hex colors including #.' : '拖动滑块调色、点选浅色基底，或输入含 # 的六位颜色值。'}}</view>
+    <view wx:if="{{themeError}}" class="theme-error">{{themeError}}</view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary theme-apply" bindtap="applyCustomTheme">{{isEn ? 'Apply custom theme' : '应用自定义主题'}}</button>
+
+    <view class="kv language-row">
+      <text class="k">{{isEn ? 'Press & haptic effects' : '按钮点击与触感特效'}}</text>
+      <switch checked="{{appearance.effects}}" color="{{themeColor}}" bindchange="toggleEffects" />
+    </view>
+    <view class="theme-hint">{{isEn ? 'Press scale, highlight, rebound and light haptics. Turn off for less motion.' : '轻按缩放、光泽回弹与轻触反馈；偏好静态体验可关闭。'}}</view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary theme-restore" bindtap="restoreTheme">{{isEn ? 'Restore default appearance' : '恢复默认外观'}}</button>
+  </view>
+</view>

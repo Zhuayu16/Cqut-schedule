@@ -1,0 +1,67 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="login-wrap" wx:if="{{ready}}">
+  <view class="card login-card">
+    <image class="badge" src="/assets/logo.png" mode="widthFix" />
+    <view class="title">{{campusOnly ? (isEn ? 'Campus service sign-in' : '校园服务登录') : (isEn ? 'Campus sign-in' : '校园统一登录')}}</view>
+
+    <view class="field-group">
+      <view class="field-label">{{t.studentId}}</view>
+      <view class="field">
+        <input
+          class="field-input"
+          placeholder="{{t.studentId}}"
+          value="{{yhm}}"
+          data-field="yhm"
+          confirm-type="next"
+          bindinput="onInput"
+        />
+        <view wx:if="{{yhm}}" hover-start-time="0" hover-stay-time="140" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="field-action" aria-label="{{isEn ? 'Clear student ID' : '清空学号'}}" bindtap="clearYhm">×</view>
+      </view>
+    </view>
+    <view class="field-group">
+      <view class="field-label">{{t.password}}</view>
+      <view class="field">
+        <input
+          class="field-input"
+          placeholder="{{t.password}}"
+          password="{{!showPwd}}"
+          value="{{password}}"
+          data-field="password"
+          confirm-type="done"
+          bindinput="onInput"
+          bindconfirm="doSync"
+        />
+        <view hover-start-time="0" hover-stay-time="140" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="field-action field-eye" aria-label="{{showPwd ? (isEn ? 'Hide password' : '隐藏密码') : (isEn ? 'Show password' : '显示密码')}}" bindtap="togglePwd">{{showPwd ? (isEn ? 'Hide' : '隐藏') : (isEn ? 'Show' : '显示')}}</view>
+      </view>
+    </view>
+
+    <view class="error-banner" wx:if="{{campusError}}">{{campusError}}</view>
+
+    <view class="agree-row">
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="agree-box {{agreed ? 'on' : ''}}" bindtap="toggleAgree">
+        <text wx:if="{{agreed}}" class="agree-check">✓</text>
+      </view>
+      <view class="agree-text">
+        <text hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="toggleAgree">{{t.agreementPrefix}}</text>
+        <text hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="agreement-link" catchtap="openServiceAgreement">{{t.serviceAgreement}}</text>
+        <text>{{t.agreementAnd}}</text>
+        <text hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="agreement-link" catchtap="openPrivacyPolicy">{{t.privacyPolicy}}</text>
+        <text bindtap="toggleAgree">{{isEn ? ' and authorize sending credentials to campus services for sign-in' : '，并授权向校园服务提供登录凭据'}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{syncing || progress > 0}}" class="progress-wrap">
+      <view class="progress-track"><view class="progress-fill" style="width:{{progress}}%"></view></view>
+      <view class="progress-text">{{stage}} {{progress}}%</view>
+    </view>
+
+    <view class="login-actions">
+      <button class="btn-primary submit-btn" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}"
+        loading="{{syncing}}" disabled="{{syncing}}" bindtap="doSync">{{syncing ? (stage || '登录中…') : (isEn ? 'Sign in' : '登录')}}</button>
+    </view>
+    <view class="login-footer">
+      <button class="login-link" bindtap="continueWithoutLogin" disabled="{{syncing}}" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Skip for now' : '暂不登录'}}</button>
+      <button wx:if="{{hasSaved}}" class="login-link" bindtap="clearSaved" disabled="{{syncing}}" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{t.clear}}</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,215 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page">
+  <view wx:if="{{!signedIn}}" class="zxl-card">
+    <view class="zxl-title">校园服务</view>
+    <view class="zxl-hint">登录后可预约图书馆座位、查自习室、预约体测、定位签到、查看消费流水。</view>
+    <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn" style="margin-top:24rpx" bindtap="goLogin">登录</button>
+  </view>
+
+  <block wx:else>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" scroll-into-view="srv-tab-{{tab}}" scroll-with-animation class="srv-tabs-scroll">
+      <view class="srv-tabs-track">
+        <view id="srv-tab-library" hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="srv-tab {{tab === 'library' ? 'zxl-tab-on' : ''}}" data-tab="library" bindtap="switchTab">图书馆</view>
+        <view id="srv-tab-rooms" hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="srv-tab {{tab === 'rooms' ? 'zxl-tab-on' : ''}}" data-tab="rooms" bindtap="switchTab">自习室</view>
+        <view id="srv-tab-fitness" hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="srv-tab {{tab === 'fitness' ? 'zxl-tab-on' : ''}}" data-tab="fitness" bindtap="switchTab">体测</view>
+        <view id="srv-tab-checkin" hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="srv-tab {{tab === 'checkin' ? 'zxl-tab-on' : ''}}" data-tab="checkin" bindtap="switchTab">签到</view>
+        <view id="srv-tab-trades" hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="srv-tab {{tab === 'trades' ? 'zxl-tab-on' : ''}}" data-tab="trades" bindtap="switchTab">流水</view>
+        <view id="srv-tab-intel" hover-start-time="0" hover-stay-time="150" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="srv-tab {{tab === 'intel' ? 'zxl-tab-on' : ''}}" data-tab="intel" bindtap="switchTab">情报</view>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{error}}" class="zxl-err">{{error}}</view>
+
+    <!-- 图书馆 -->
+    <block wx:if="{{tab === 'library'}}">
+      <view wx:if="{{loading && !lib}}" class="zxl-card zxl-skeleton-card" aria-busy="true">
+        <view class="glass-skeleton skeleton-title"></view>
+        <view class="glass-skeleton skeleton-line mid"></view>
+        <view class="glass-skeleton skeleton-line"></view>
+      </view>
+      <block wx:elif="{{lib}}">
+        <view class="zxl-card">
+          <view class="zxl-title">{{lib.date}} · {{lib.open ? '预约开放中' : '未开放'}}</view>
+          <view class="zxl-hint">每天可约 {{lib.rules.numLimit}} 个时段 · 提前 {{lib.rules.advanceDays}} 天</view>
+        </view>
+
+        <view class="zxl-card">
+          <view class="zxl-title">选择时段</view>
+          <view class="zxl-tabs" style="margin-top:16rpx">
+            <view class="zxl-tab {{libKind === 'single' ? 'zxl-tab-on' : ''}}" data-kind="single" bindtap="pickLibKind">单人座位</view>
+            <view class="zxl-tab {{libKind === 'group' ? 'zxl-tab-on' : ''}}" data-kind="group" bindtap="pickLibKind">研讨间</view>
+          </view>
+          <view wx:for="{{lib.rooms}}" wx:key="id" class="zxl-item">
+            <view class="zxl-row" style="border-bottom:none;padding:0">
+              <text class="zxl-value" style="font-weight:600">{{item.name}}</text>
+              <text class="zxl-pill {{item.kind === 'group' ? 'accent' : 'neutral'}}">{{item.kind === 'group' ? '研讨间' : '单人'}}</text>
+            </view>
+            <view class="slots">
+              <view wx:for="{{item.slots}}" wx:for-item="slot" wx:key="key"
+                    class="slot slot-{{slot.state}} {{libSlot === slot.key ? 'slot-on' : ''}}"
+                    data-key="{{slot.key}}" data-state="{{slot.state}}" bindtap="pickLibSlot">
+                {{slot.start}}
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="zxl-card">
+          <view class="zxl-hint">已选：{{libSlot || '未选择'}} · 备选房间 {{libPicked.length}}/3</view>
+          <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn" style="margin-top:20rpx" bindtap="bookLibrary">立即预约</button>
+          <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn ghost" style="margin-top:16rpx" bindtap="toggleGrab">{{grabbing ? '停止自动抢座' : '自动抢座（开放瞬间提交）'}}</button>
+          <view wx:if="{{grabText}}" class="zxl-hint">{{grabText}}</view>
+          <view class="zxl-field-label">预约通知手机号</view>
+          <input class="zxl-input" type="number" maxlength="11" value="{{libPhone}}" placeholder="请输入 11 位手机号" bindinput="onLibPhone" />
+          <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn ghost" style="margin-top:16rpx" bindtap="saveLibPhone">保存手机号</button>
+        </view>
+      </block>
+    </block>
+
+    <!-- 自习室 -->
+    <block wx:elif="{{tab === 'rooms'}}">
+      <view class="zxl-tabs">
+        <view class="zxl-tab {{roomCampus === '03' ? 'zxl-tab-on' : ''}}" data-campus="03" bindtap="pickCampus">花溪</view>
+        <view class="zxl-tab {{roomCampus === '04' ? 'zxl-tab-on' : ''}}" data-campus="04" bindtap="pickCampus">两江</view>
+      </view>
+      <view wx:if="{{loading && !rooms}}" class="zxl-card zxl-skeleton-card" aria-busy="true">
+        <view class="glass-skeleton skeleton-title"></view>
+        <view class="glass-skeleton skeleton-line mid"></view>
+        <view class="glass-skeleton skeleton-line"></view>
+      </view>
+      <view wx:if="{{roomsSoft}}" class="zxl-card">
+  <view class="zxl-title">暂不可查询</view>
+  <view class="zxl-hint">服务端当前未返回空教室数据，稍后可下拉重试。</view>
+</view>
+<block wx:elif="{{rooms}}">
+        <view class="zxl-card">
+          <view class="zxl-title">{{rooms.campusName}} · 第 {{rooms.week}} 周</view>
+          <view class="zxl-hint">空闲教室 {{rooms.rooms.length}} 间{{roomsNote ? ' · ' + roomsNote : ''}}</view>
+        </view>
+        <view wx:for="{{rooms.rooms}}" wx:key="id" class="zxl-item">
+          <view class="zxl-row" style="border-bottom:none;padding:0">
+            <text class="zxl-value" style="font-weight:600">{{item.name}}</text>
+            <text class="zxl-hint">{{item.building}} · {{item.seats}} 座</text>
+          </view>
+          <view class="slots">
+            <view wx:for="{{item.free}}" wx:for-item="n" wx:key="*this" class="slot slot-free" data-id="{{item.id}}" data-first="{{n}}" bindtap="watchRoom">{{n}}</view>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 体测 -->
+    <block wx:elif="{{tab === 'fitness'}}">
+      <view wx:if="{{loading && fitness.sites.length === 0}}" class="zxl-card zxl-skeleton-card" aria-busy="true">
+        <view class="glass-skeleton skeleton-title"></view>
+        <view class="glass-skeleton skeleton-line mid"></view>
+      </view>
+      <view wx:elif="{{fitness.sites.length === 0}}" class="zxl-card zxl-empty-card">
+        <view class="zxl-empty-icon-wrap" aria-hidden="true">
+          <image class="ui-icon ui-icon-lg" src="/assets/icons/inbox.svg" mode="aspectFit" />
+        </view>
+        <view class="zxl-empty-title">暂无开放的体测场次</view>
+        <view class="zxl-empty-desc">学校开放体测预约窗口后会在这里同步显示。</view>
+        <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn-sm ghost zxl-empty-cta" bindtap="retryLoad">重新刷新</button>
+      </view>
+      <block wx:else>
+        <view class="zxl-card">
+          <view class="zxl-title">{{fitness.plan ? fitness.plan.name : '体测预约'}}</view>
+          <view class="zxl-hint">{{fitness.plan ? fitness.plan.desc : ''}}</view>
+          <view class="zxl-tabs" style="margin-top:16rpx">
+            <view wx:for="{{fitness.sites}}" wx:key="id" class="zxl-tab {{fitSiteId === item.id ? 'zxl-tab-on' : ''}}" data-id="{{item.id}}" bindtap="pickSite">{{item.name}}</view>
+          </view>
+        </view>
+        <view wx:for="{{fitness.slots}}" wx:key="classId" class="zxl-item">
+          <view class="zxl-row" style="border-bottom:none;padding:0">
+            <text class="zxl-value">{{item.testTime}} {{item.test}}</text>
+            <text class="zxl-pill {{item.booked >= item.max ? 'danger' : 'ok'}}">{{item.booked}}/{{item.max}}</text>
+          </view>
+          <view class="zxl-hint">{{item.name}}</view>
+          <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn-sm" style="margin-top:14rpx" data-classid="{{item.classId}}" data-time="{{item.testTime}}" bindtap="bookFitness">预约</button>
+        </view>
+      </block>
+    </block>
+
+    <!-- 签到 -->
+    <block wx:elif="{{tab === 'checkin'}}">
+      <view wx:if="{{loading && checkin.items.length === 0}}" class="zxl-card zxl-skeleton-card" aria-busy="true">
+        <view class="glass-skeleton skeleton-title"></view>
+        <view class="glass-skeleton skeleton-line mid"></view>
+      </view>
+      <view wx:elif="{{checkin.items.length === 0}}" class="zxl-card zxl-empty-card">
+        <view class="zxl-empty-icon-wrap" aria-hidden="true">
+          <image class="ui-icon ui-icon-lg" src="/assets/icons/check-circle.svg" mode="aspectFit" />
+        </view>
+        <view class="zxl-empty-title">当前没有待签到的活动</view>
+        <view class="zxl-empty-desc">报名的二课活动开启定位签到后，可在这里一键打卡。</view>
+        <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn-sm ghost zxl-empty-cta" bindtap="retryLoad">重新刷新</button>
+      </view>
+      <view wx:for="{{checkin.items}}" wx:key="activityId" class="zxl-item">
+        <view class="zxl-row" style="border-bottom:none;padding:0">
+          <text class="zxl-value" style="font-weight:600">{{item.title}}</text>
+          <text class="zxl-pill {{item.state === 'open' ? 'ok' : item.state === 'signed' ? 'accent' : 'neutral'}}">{{item.stateText}}</text>
+        </view>
+        <view wx:if="{{item.checkinText}}" class="zxl-hint">{{item.checkinText}}</view>
+        <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{item.actionable}}" class="zxl-btn-sm" style="margin-top:14rpx"
+                data-id="{{item.activityId}}" data-title="{{item.title}}" bindtap="doCheckin">定位签到</button>
+      </view>
+    </block>
+
+    <!-- 流水 -->
+    <block wx:elif="{{tab === 'trades'}}">
+      <view class="zxl-card">
+        <view class="zxl-title">{{tradesMonth || '本月'}} 消费</view>
+      </view>
+      <view wx:if="{{loading && trades.length === 0}}" class="zxl-card zxl-skeleton-card" aria-busy="true">
+        <view class="zxl-skeleton-row">
+          <view class="glass-skeleton skeleton-line mid"></view>
+          <view class="glass-skeleton skeleton-pill"></view>
+        </view>
+        <view class="glass-skeleton skeleton-line short"></view>
+      </view>
+      <view wx:elif="{{trades.length === 0}}" class="zxl-card zxl-empty-card">
+        <view class="zxl-empty-icon-wrap" aria-hidden="true">
+          <image class="ui-icon ui-icon-lg" src="/assets/icons/inbox.svg" mode="aspectFit" />
+        </view>
+        <view class="zxl-empty-title">本月还没有消费记录</view>
+        <view class="zxl-empty-desc">食堂、超市或校内刷码消费后会同步到这里。</view>
+        <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn-sm ghost zxl-empty-cta" bindtap="retryLoad">重新刷新</button>
+      </view>
+      <view wx:else>
+        <view wx:for="{{trades}}" wx:key="id" class="zxl-item">
+          <view class="zxl-row" style="border-bottom:none;padding:0">
+            <text class="zxl-value">{{item.summary || '校园卡消费'}}</text>
+            <text class="zxl-value trade-amount {{item.income ? 'trade-income' : 'trade-expense'}}">{{item.amount}}</text>
+          </view>
+          <view class="zxl-hint tabular-nums">{{item.date}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 情报 -->
+    <block wx:else>
+      <view wx:if="{{intelText}}" class="zxl-err">{{intelText}}</view>
+      <view wx:if="{{loading && intel.length === 0}}" class="zxl-card zxl-skeleton-card" aria-busy="true">
+        <view class="glass-skeleton skeleton-title"></view>
+        <view class="glass-skeleton skeleton-line mid"></view>
+        <view class="glass-skeleton skeleton-line"></view>
+      </view>
+      <view wx:elif="{{intel.length === 0}}" class="zxl-card zxl-empty-card">
+        <view class="zxl-empty-icon-wrap" aria-hidden="true">
+          <image class="ui-icon ui-icon-lg" src="/assets/icons/radio.svg" mode="aspectFit" />
+        </view>
+        <view class="zxl-empty-title">暂时没有校园动态</view>
+        <view class="zxl-empty-desc">最新讲座、竞赛与校园通知发布后会同步在这里。</view>
+        <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn-sm ghost zxl-empty-cta" bindtap="retryLoad">重新刷新</button>
+      </view>
+      <view wx:else>
+        <view wx:for="{{intel}}" wx:key="id" class="zxl-item">
+          <view class="zxl-value" style="font-weight:600">{{item.title}}</view>
+          <view class="zxl-hint">{{item.time}}{{item.place ? ' · ' + item.place : ''}}</view>
+          <view wx:if="{{item.body}}" class="zxl-hint">{{item.body}}</view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

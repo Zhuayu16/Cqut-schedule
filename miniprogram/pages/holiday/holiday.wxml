@@ -1,0 +1,40 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="holiday-page">
+  <view class="holiday-card">
+    <view class="holiday-title">{{isEn ? 'Mid-Autumn & National Day class adjustments' : '国庆调假安排'}}</view>
+    <view class="holiday-intro">{{isEn ? 'The timetable follows the teaching-day arrangement shown below. Exams stay on their actual dates.' : '课表已按下方教学调整日期显示；考试仍以实际考试日期为准。'}}</view>
+
+    <view class="holiday-section">{{isEn ? 'Days off' : '放假日期'}}</view>
+    <view class="holiday-row"><text class="holiday-date">9/25</text><text>{{isEn ? 'Mid-Autumn Festival' : '中秋节放假'}}</text></view>
+    <view class="holiday-row"><text class="holiday-date">9/29—9/30</text><text>{{isEn ? 'Adjusted holiday' : '中秋、国庆调休放假'}}</text></view>
+    <view class="holiday-row"><text class="holiday-date">10/1—10/7</text><text>{{isEn ? 'National Day holiday' : '国庆节放假'}}</text></view>
+
+    <view class="holiday-section">{{isEn ? 'Make-up classes' : '补课安排'}}</view>
+    <view class="holiday-row"><text class="holiday-date">9/26</text><text>{{isEn ? 'Week 5 Tuesday classes' : '上第 5 周周二的课'}}</text></view>
+    <view class="holiday-row"><text class="holiday-date">9/27</text><text>{{isEn ? 'Week 5 Wednesday classes' : '上第 5 周周三的课'}}</text></view>
+    <view class="holiday-row"><text class="holiday-date">10/10</text><text>{{isEn ? 'Week 6 Wednesday classes' : '上第 6 周周三的课'}}</text></view>
+  </view>
+
+  <view class="holiday-card">
+    <view class="holiday-section image-heading">{{isEn ? 'Teaching adjustment image' : '教学调整说明原图'}}</view>
+    <image hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="holiday-image" src="{{image}}" mode="widthFix" bindtap="openImage" />
+    <view class="image-tip">{{isEn ? 'Tap the image to enlarge and zoom.' : '点击图片放大，可双指缩放查看。'}}</view>
+  </view>
+
+  <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{changeCount}}" class="holiday-card synced-card" bindtap="openSyncedChanges">
+    <view>{{isEn ? 'Synced timetable changes' : '教务课表另有同步变动'}}</view>
+    <view class="synced-link">{{isEn ? changeCount + ' items · View ›' : changeCount + ' 项 · 查看 ›'}}</view>
+  </view>
+
+  <view class="holiday-note">{{isEn ? 'If the university updates the arrangement, follow its latest notice.' : '如学校后续调整，请以最新通知为准。'}}</view>
+</view>
+
+<view wx:if="{{previewOpen}}" class="holiday-preview" catchtouchmove="noop">
+  <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="preview-close" bindtap="closeImage">×</view>
+  <movable-area class="preview-area">
+    <movable-view class="preview-movable" direction="all" scale scale-min="1" scale-max="5" scale-value="1" out-of-bounds>
+      <image class="preview-image" src="{{image}}" mode="widthFix" />
+    </movable-view>
+  </movable-area>
+  <view class="preview-tip">{{isEn ? 'Pinch to zoom · Tap × to close' : '双指缩放 · 点击 × 关闭'}}</view>
+</view>

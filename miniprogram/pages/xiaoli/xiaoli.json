@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "小理",
+  "usingComponents": {
+    "xiaoli-chat": "../../components/xiaoli-chat/xiaoli-chat"
+  }
+}

@@ -1,0 +1,85 @@
+.xiaoli-page {
+  display: flex;
+  flex-direction: column;
+  /* 小程序的 100vh 含原生导航栏，按标签页可用高度计算，避免底部留白 */
+  height: calc(100vh - var(--main-tab-space));
+  box-sizing: border-box;
+  padding: 16rpx 18rpx 14rpx;
+}
+
+.xl-head {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-shrink: 0;
+  padding: 18rpx 22rpx;
+  border-radius: 32rpx;
+  background: var(--glass-card);
+  border: 1rpx solid var(--glass-rim);
+  box-shadow: var(--glass-shadow);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .xl-head {
+    background: var(--glass-card-blur);
+    -webkit-backdrop-filter: blur(14rpx) saturate(175%);
+    backdrop-filter: blur(14rpx) saturate(175%);
+  }
+}
+
+.xl-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+  transform-origin: 50% 80%;
+}
+.xl-avatar-thinking { animation: xlThink 1.6s ease-in-out infinite; }
+.xl-avatar-happy { animation: xlPop 520ms cubic-bezier(.22, 1.4, .36, 1) both; }
+@keyframes xlThink {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes xlPop {
+  0% { transform: scale(.82); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.xl-copy { flex: 1; min-width: 0; }
+.xl-name { font-size: 32rpx; font-weight: 800; color: var(--glass-text); }
+.xl-bio {
+  overflow: hidden;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--glass-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.xl-clear {
+  flex-shrink: 0;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.xl-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 14rpx;
+  border-radius: 32rpx;
+  background: var(--glass-card);
+  border: 1rpx solid var(--glass-rim);
+  overflow: hidden;
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .xl-body {
+    background: var(--glass-card-blur);
+    -webkit-backdrop-filter: blur(14rpx) saturate(175%);
+    backdrop-filter: blur(14rpx) saturate(175%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xl-avatar-thinking, .xl-avatar-happy { animation: none !important; }
+}

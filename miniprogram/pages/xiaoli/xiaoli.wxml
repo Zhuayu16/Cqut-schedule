@@ -1,0 +1,14 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="xiaoli-page">
+  <view class="xl-head">
+    <image class="xl-avatar {{chatPending ? 'xl-avatar-thinking' : ''}} {{justAnswered ? 'xl-avatar-happy' : ''}}" src="/assets/xiaoli/{{chatPending ? 'thinking' : 'avatar'}}.png" mode="aspectFit" />
+    <view class="xl-copy">
+      <view class="xl-name">{{t.name}}</view>
+      <view class="xl-bio">{{chatPending ? t.thinking : t.bio}}</view>
+    </view>
+    <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="xl-clear liquid-control" bindtap="onClear">{{t.clear}}</view>
+  </view>
+  <view class="xl-body">
+    <xiaoli-chat id="chat" theme-effects="{{themeEffects}}" bindkeyboard="onChatKeyboard" bindstate="onChatState" />
+  </view>
+</view>

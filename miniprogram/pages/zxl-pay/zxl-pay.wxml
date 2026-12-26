@@ -1,0 +1,89 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="page">
+  <view wx:if="{{needsLogin}}" class="login-box">
+    <view class="login-badge">码</view>
+    <text class="login-title">校园付款码</text>
+    <text class="login-sub">{{authFailed ? errorText : '登录后展示本人实时动态校园码与余额'}}</text>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn" bindtap="goLogin">{{authFailed ? '重新登录校园服务' : '立即登录'}}</button>
+    <view wx:if="{{authFailed}}" class="note-block">
+      <text wx:if="{{needVerify}}" class="note">学校要求再验证一次（验证码/短信等）。去官方平台登一次，回来点「再试一次」即可。</text>
+<text wx:else class="note">这句提示来自服务端：学校侧的校园卡授权未通过。重新登录只能续上当前会话，若学校未授权仍需用官方渠道。</text>
+      <view class="diag-row">
+        <text class="diag-link" bindtap="runDiagnose">复制诊断结果 ›</text>
+        <text wx:if="{{needVerify}}" class="diag-link" bindtap="openSchoolPortal">去学校平台验证 ›</text>
+<text class="diag-link" bindtap="retryNow">再试一次 ›</text>
+      </view>
+      <text wx:if="{{diagText}}" class="diag-text">{{diagText}}</text>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="card pay-card">
+      <view class="card-head">
+        <view class="head-left">
+          <text class="who">校园码</text>
+          <text class="who-sub">动态加密 · 60 秒自动刷新</text>
+        </view>
+        <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="balance liquid-control" aria-label="{{balanceHidden ? '显示余额' : '隐藏余额'}}" bindtap="toggleBalance">
+          <text class="balance-eye">{{balanceHidden ? '隐藏' : '余额'}}</text>
+          <text wx:if="{{balanceText}}" class="balance-val">{{balanceHidden ? '****' : balanceText}}</text>
+          <text wx:else class="balance-val">—</text>
+        </view>
+      </view>
+
+      <view class="code-stage">
+        <view class="code-area">
+          <view wx:if="{{tag === 'loading'}}" class="ph">
+            <view class="spinner"></view>
+            <text>{{renewing ? '正在刷新校园卡会话…' : '正在取码…'}}</text>
+            <text wx:if="{{slow}}" class="slow">网络较慢，请稍候</text>
+          </view>
+          <view wx:elif="{{tag === 'error'}}" class="ph err">
+            <text>{{errorText}}</text>
+<view wx:if="{{retryHint}}" class="retry-hint">{{retryHint}}</view>
+<button wx:if="{{authFailed || cardAuthIssue || retryHint}}" size="mini" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="retry-btn" bindtap="retryNow">立即重试</button>
+            <view class="err-actions">
+              <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="retry liquid-control" bindtap="refresh">重新获取</view>
+            </view>
+          </view>
+          <block wx:else>
+            <view class="qr-frame" bindtap="refresh">
+              <view class="corner tl"></view>
+              <view class="corner tr"></view>
+              <view class="corner bl"></view>
+              <view class="corner br"></view>
+              <canvas type="2d" id="code" class="canvas"></canvas>
+            </view>
+            <text class="code-text">{{display}}</text>
+          </block>
+        </view>
+      </view>
+
+      <view class="bar"><view class="bar-in" style="width:{{timerPercent}}%"></view></view>
+      <view class="foot">
+        <text class="hint">{{secondsText || '点击二维码可手动刷新'}}</text>
+        <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="link" aria-label="手动刷新校园码" bindtap="refresh">
+          <image class="ui-icon link-icon" src="/assets/icons/refresh.svg" mode="aspectFit" aria-hidden="true" />
+          <text>手动刷新</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="row">
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="cell" bindtap="openTrades">
+        <text class="cell-t">交易流水</text>
+        <text class="cell-s">本月收支明细</text>
+      </view>
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="cell" bindtap="openServices">
+        <text class="cell-t">校园服务</text>
+        <text class="cell-s">图书馆 · 自习室</text>
+      </view>
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="cell" bindtap="goLogin">
+        <text class="cell-t">切换账号</text>
+        <text class="cell-s">重新验证登录</text>
+      </view>
+    </view>
+
+    <view class="note">出示校园码时已自动适度提亮屏幕，离开页面自动恢复。请勿截图外传。</view>
+  </block>
+</view>

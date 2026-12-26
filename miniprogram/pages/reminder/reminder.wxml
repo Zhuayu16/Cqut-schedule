@@ -1,0 +1,64 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="page-wrap">
+  <view class="glass-card liquid-surface hero">
+    <view class="eyebrow">{{t.eyebrow}}</view>
+    <view class="title">{{isEn ? campusLabel + ' reminder plan' : campusLabel + '提醒计划'}}</view>
+    <view class="rule">{{t.rule1}}</view>
+    <view class="rule">{{t.rule2}}</view>
+  </view>
+
+  <view class="glass-card liquid-surface">
+    <view class="section-title">{{t.settingsTitle}}</view>
+    <view class="setting-row">
+      <view>{{t.classLeadLabel}}</view>
+      <picker mode="selector" range="{{leadLabels}}" value="{{classLeadIndex}}" bindchange="onClassLeadChange">
+        <view class="setting-value">{{leadLabels[classLeadIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="setting-row">
+      <view>{{t.roomLeadLabel}}</view>
+      <picker mode="selector" range="{{leadLabels}}" value="{{roomLeadIndex}}" bindchange="onRoomLeadChange">
+        <view class="setting-value">{{leadLabels[roomLeadIndex]}} ›</view>
+      </picker>
+    </view>
+    <view wx:if="{{active}}" class="setting-tip">{{t.timingAppliesNext}}</view>
+  </view>
+
+  <view class="glass-card liquid-surface">
+    <view class="section-title">{{t.upcoming}}</view>
+    <view wx:if="{{!preview.length}}" class="empty">{{t.empty}}</view>
+    <view class="plan-row" wx:for="{{preview}}" wx:key="id">
+      <view class="plan-time">{{item.classLabel}}</view>
+      <view class="plan-main">
+        <view class="course">{{item.courseName}}</view>
+        <view class="meta">{{item.place}} · {{isEn ? item.leadMinutes + ' min before' : item.leadMinutes + ' 分钟前'}}</view>
+        <view wx:if="{{item.kind === 'room_change'}}" class="change">{{item.displayNote}}</view>
+      </view>
+    </view>
+    <view wx:if="{{plans.length > preview.length}}" class="more">{{isEn ? plans.length + ' valid reminders in the next 30 days' : '未来 30 天共 ' + plans.length + ' 条有效提醒'}}</view>
+  </view>
+
+  <view class="glass-card liquid-surface status-card">
+    <view class="section-title">{{isEn ? 'No repeated WeChat authorization' : '不想逐次订阅？'}}</view>
+    <view class="rule">{{isEn ? 'Add reminders to your phone calendar. Schedule changes still require manual updates.' : '可将课程写入手机日历，按设定时间提醒。调课后仍需手动更新旧日程。'}}</view>
+    <button class="btn-primary" bindtap="goCalendar" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Phone calendar reminders' : '手机日历提醒'}}</button>
+  </view>
+  <view class="glass-card liquid-surface status-card">
+    <view class="section-title">{{t.statusTitle}}</view>
+    <view class="status-line">{{statusLabel}}</view>
+    <view wx:if="{{nextDueLabel}}" class="status-line">{{t.nextDueLabel}}：{{nextDueLabel}}</view>
+    <view wx:if="{{serviceError}}" class="status-error">{{serviceError}}</view>
+    <view wx:if="{{lastSentLabel}}" class="status-line">{{t.lastSentLabel}}：{{lastSentLabel}}</view>
+    <view wx:if="{{lastError}}" class="status-line">{{t.historyFailure}}：{{lastError}}</view>
+    <view wx:if="{{templateChecked && !longTerm}}" class="limit-note">{{t.oneTimeLimit}}</view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary" loading="{{refreshing}}" disabled="{{refreshing}}" bindtap="refreshCloudStatus">{{t.recheck}}</button>
+  </view>
+
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{longTerm && senderReady}}" class="btn-primary subscribe" loading="{{subscribing}}" bindtap="subscribe">{{t.enableContinuous}}</button>
+  <view wx:if="{{templateChecked && senderReady}}">
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary" loading="{{testing}}" disabled="{{testing}}" bindtap="sendTest">{{t.sendTest}}</button>
+    <view class="privacy">{{t.testNote}}</view>
+  </view>
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary cancel-subscription" loading="{{cancelling}}" disabled="{{!active || cancelling}}" bindtap="cancelSubscription">{{t.cancelSubscription}}</button>
+  <view class="privacy">{{t.privacy}}</view>
+</view>

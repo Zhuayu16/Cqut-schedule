@@ -1,0 +1,106 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="me-wrap">
+  <view class="card hero-card">
+    <image class="badge" src="/assets/logo.png" mode="widthFix" />
+    <view class="hero-head">
+      <view class="title">{{t.account}}</view>
+      <view class="status-pill {{bound ? 'is-bound' : 'is-unbound'}}">{{bindingLabel}}</view>
+    </view>
+    <view class="hero-stats">
+      <view class="stat-box">
+        <text class="stat-num">{{courseCount}}</text>
+        <text class="stat-label">{{t.localSchedule}}</text>
+      </view>
+      <view class="stat-box stat-wide">
+        <text class="stat-val">{{lastSyncLabel}}</text>
+        <text class="stat-label">{{t.lastSync}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary sync-cta" bindtap="goSync">{{t.sync}}</button>
+
+    <view class="action-grid">
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary action-tile" bindtap="goImport">
+        <text class="tile-title">{{t.paste}}</text>
+      </button>
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary action-tile" bindtap="goReminder">
+        <text class="tile-title">{{t.reminder}}</text>
+      </button>
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary action-tile" bindtap="goCalendar">
+        <text class="tile-title">{{isEn ? 'Phone calendar' : '手机日历提醒'}}</text>
+      </button>
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary action-tile" bindtap="goSecondClass">
+        <text class="tile-title">{{isEn ? 'Second Classroom' : '第二课堂'}}</text>
+      </button>
+    </view>
+
+    <view class="gap"></view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary" bindtap="goFeedback">{{t.feedback}}</button>
+    <view class="gap"></view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-plain reset-btn" bindtap="resetApp">{{t.resetApp}}</button>
+  </view>
+
+  <view class="card">
+    <view class="title">{{t.info}}</view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="kv legal-entry" bindtap="openServiceAgreement">
+      <text class="k">{{t.serviceAgreement}}</text>
+      <text class="about-arrow">›</text>
+    </view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="kv legal-entry" bindtap="openPrivacyPolicy">
+      <text class="k">{{t.privacyPolicy}}</text>
+      <text class="about-arrow">›</text>
+    </view>
+    <view class="kv language-row">
+      <text class="k">{{t.language}}</text>
+      <view class="language-control">
+        <text>{{isEn ? t.english : t.chinese}}</text>
+        <switch checked="{{isEn}}" bindchange="onLanguageChange" color="{{themeColor}}" />
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="about-head">
+      <view class="about-title">{{isEn ? 'About CQUT Timetable' : '关于重理工课表'}}</view>
+      <text class="version-pill">{{version}}</text>
+    </view>
+    <view class="about-copy">{{t.aboutCopy}}</view>
+    <button class="about-row" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="copyContact">
+      <text class="about-label">{{isEn ? 'Email' : '邮箱'}}</text>
+      <text class="about-value">huayuzhou@foxmail.com</text>
+      <text class="about-copy-action">{{isEn ? 'Copy' : '复制'}}</text>
+    </button>
+    <button class="about-row" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="copyGithub">
+      <text class="about-label">GitHub</text>
+      <text class="about-value">@Zhuayu16</text>
+      <text class="about-copy-action">{{isEn ? 'Copy' : '复制'}}</text>
+    </button>
+    <button class="about-row" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="previewSupportCode">
+      <text class="about-label">{{t.soda}}</text>
+      <text class="about-arrow">›</text>
+    </button>
+  </view>
+
+  <view wx:if="{{canLogout}}" class="logout-action">
+    <button class="btn-plain logout-btn" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="logout">{{isEn ? 'Sign out' : '退出登录'}}</button>
+  </view>
+
+  <view class="copyright">
+    <view>{{t.copyright}}</view>
+    <view class="copyright-note">{{t.unofficial}}</view>
+  </view>
+</view>
+
+<view wx:if="{{supportOpen}}" class="support-mask" bindtap="closeSupportCode" catchtouchmove="noop">
+  <view class="card support-dialog" catchtap="noop" role="dialog" aria-label="{{t.soda}}">
+    <view class="title">{{t.soda}}</view>
+    <view wx:if="{{supportImageFailed}}" class="support-note">{{t.imageFailed}}</view>
+    <block wx:else>
+      <image class="support-image" src="/assets/support-code.jpg" mode="aspectFit" show-menu-by-longpress="{{true}}" binderror="onSupportImageError" />
+      <view class="support-note">{{t.saveTip}}</view>
+    </block>
+    <button class="btn-secondary support-close" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="closeSupportCode">{{isEn ? 'Close' : '关闭'}}</button>
+  </view>
+</view>

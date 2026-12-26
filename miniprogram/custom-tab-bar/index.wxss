@@ -1,0 +1,131 @@
+@import "../styles/glass-tokens.wxss";
+
+.nav-wrap {
+  position: fixed;
+  z-index: 90;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 26rpx calc(20rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(238, 244, 252, 0) 0%, rgba(238, 244, 252, .72) 48%, rgba(238, 244, 252, .94) 100%);
+  transition: transform 240ms cubic-bezier(.22, 1, .36, 1), opacity 180ms ease;
+}
+
+.nav-wrap.is-hidden {
+  opacity: 0;
+  transform: translateY(150%);
+}
+
+.nav-wrap.is-hidden .nav {
+  pointer-events: none;
+}
+
+.nav {
+  pointer-events: auto;
+  box-sizing: border-box;
+  height: 114rpx;
+  padding: 9rpx;
+  border-radius: 999rpx;
+  background: var(--glass-raised);
+  border: 1rpx solid var(--glass-rim-strong);
+  box-shadow: var(--glass-dock-shadow);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .nav {
+    background: var(--glass-dock);
+    -webkit-backdrop-filter: blur(18rpx) saturate(190%);
+    backdrop-filter: blur(18rpx) saturate(190%);
+  }
+}
+
+.nav-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* 物理滑行的光学晶体玻璃透镜（带主题折射微光） */
+.nav-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 20%;
+  height: 100%;
+  border-radius: 999rpx;
+  background: var(--glass-dock-lens, var(--glass-lens));
+  border: 1rpx solid var(--glass-rim-strong);
+  box-shadow: var(--glass-lens-shadow);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.nav-lens.with-spring {
+  transition: transform 340ms cubic-bezier(.22, 1.24, .36, 1);
+}
+
+.nav-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4rpx;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 1.15;
+  font-size: 21rpx;
+  font-weight: 500;
+  background: transparent;
+  border: 0;
+  border-radius: 999rpx;
+  color: var(--glass-muted);
+  transition: transform var(--press-duration, 180ms) cubic-bezier(.22, 1.35, .36, 1),
+    color 220ms ease;
+}
+
+.nav-item::after { border: 0; }
+
+.selected {
+  color: var(--theme-ink, #0b308e);
+  font-weight: 700;
+}
+
+.nav-icon {
+  width: 38rpx;
+  height: 38rpx;
+  opacity: .62;
+  transition: transform 240ms cubic-bezier(.22, 1.35, .36, 1), opacity 200ms ease;
+}
+
+.selected .nav-icon {
+  opacity: 1;
+  transform: translateY(-2rpx) scale(1.10);
+}
+
+.nav-label {
+  letter-spacing: .5rpx;
+}
+
+/* 水滴膨胀按压反馈 */
+.pressed {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-wrap, .nav-lens, .nav-item, .nav-icon {
+    transition: none !important;
+  }
+  .pressed, .selected .nav-icon {
+    transform: none !important;
+  }
+}

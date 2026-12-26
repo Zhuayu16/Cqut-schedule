@@ -1,0 +1,98 @@
+{
+  "code": "40001",
+  "message": null,
+  "otherMsg": null,
+  "content": {
+    "maxWeek": "21",
+    "currentWeek": null,
+    "currentDay": null,
+    "startDay": "2026-09-14",
+    "endDay": "2026-09-20",
+    "list": [
+      {
+        "id": "1",
+        "courseName": "示例课程甲",
+        "week": "2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18",
+        "teacherName": "教师1",
+        "classroomName": "A101",
+        "weekDay": "3",
+        "startTime": "1",
+        "endTime": "2",
+        "isCustom": "NO",
+        "className": "示例班级"
+      },
+      {
+        "id": "2",
+        "courseName": "示例课程丙",
+        "week": "2,3,4,5",
+        "teacherName": "教师2",
+        "classroomName": "A102",
+        "weekDay": "2",
+        "startTime": "3",
+        "endTime": "4",
+        "isCustom": "NO",
+        "className": "示例班级"
+      },
+      {
+        "id": "3",
+        "courseName": "示例课程乙",
+        "week": "2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18",
+        "teacherName": "教师3",
+        "classroomName": "A103",
+        "weekDay": "3",
+        "startTime": "3",
+        "endTime": "4",
+        "isCustom": "NO",
+        "className": "示例班级"
+      },
+      {
+        "id": "4",
+        "courseName": "示例课程丙",
+        "week": "3,4,5",
+        "teacherName": "教师4",
+        "classroomName": "A104",
+        "weekDay": "4",
+        "startTime": "3",
+        "endTime": "4",
+        "isCustom": "NO",
+        "className": "示例班级"
+      },
+      {
+        "id": "5",
+        "courseName": "示例课程丁",
+        "week": "3,4,5,6",
+        "teacherName": "教师5",
+        "classroomName": "A105",
+        "weekDay": "2",
+        "startTime": "5",
+        "endTime": "6",
+        "isCustom": "NO",
+        "className": "示例班级"
+      },
+      {
+        "id": "6",
+        "courseName": "示例课程戊",
+        "week": "2,3,4,5",
+        "teacherName": "教师6",
+        "classroomName": "A106",
+        "weekDay": "3",
+        "startTime": "7",
+        "endTime": "8",
+        "isCustom": "NO",
+        "className": "示例班级"
+      },
+      {
+        "id": "7",
+        "courseName": "示例课程戊",
+        "week": "2,3,4,5",
+        "teacherName": "教师7",
+        "classroomName": "A107",
+        "weekDay": "5",
+        "startTime": "7",
+        "endTime": "8",
+        "isCustom": "NO",
+        "className": "示例班级"
+      }
+    ]
+  }
+}

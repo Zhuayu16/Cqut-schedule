@@ -1,0 +1,313 @@
+<page-meta page-style="{{themePageStyle}}" />
+<image class="schedule-bg" src="/assets/schedule-bg.jpg" mode="aspectFill" />
+
+<view class="schedule-page {{hasData ? 'has-data' : 'is-empty'}}">
+<view class="head-stage card">
+  <view class="head-eyebrow">
+    <picker mode="selector" range="{{termLabels}}" value="{{termIndex}}" bindchange="onTermChange">
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="term-pill">
+        <text class="term">{{termLabel}}</text>
+        <text class="term-caret">▾</text>
+      </view>
+    </picker>
+    <view class="head-eyebrow-right">
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="sync {{syncing ? 'sync-active' : ''}}" bindtap="goSync">
+        <view class="sync-dot {{syncing ? 'pulsing' : ''}}"></view>
+        <text class="sync-text">{{syncing ? t.syncing : (lastSyncLabel || t.unsynced)}}</text>
+      </view>
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="me-link liquid-control" bindtap="goMe">{{t.me}}</view>
+    </view>
+  </view>
+  <view class="week-bar">
+    <view class="week-navigation">
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="w-btn liquid-control {{week <= 1 ? 'is-edge' : ''}}" aria-label="{{isEn ? 'Previous week' : '上一周'}}" bindtap="prevWeek">‹</view>
+      <picker class="week-picker" mode="selector" range="{{weekOptions}}" value="{{week - 1}}" bindchange="onWeekPick">
+        <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="w-cur">
+          <text class="w-cur-text">{{isEn ? 'Week ' + week : '第 ' + week + ' 周'}}</text>
+          <text class="w-cur-caret">▾</text>
+        </view>
+      </picker>
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="w-btn liquid-control {{week >= weekTotal ? 'is-edge' : ''}}" aria-label="{{isEn ? 'Next week' : '下一周'}}" bindtap="nextWeek">›</view>
+      <view wx:if="{{!isCurrentWeek}}" hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="back-week-pill liquid-control" bindtap="backToThisWeek">{{isEn ? 'Now' : '回本周'}}</view>
+    </view>
+    <view class="campus-options">
+      <view class="campus-lens {{themeEffects ? 'with-spring' : ''}}" style="transform:translateX({{campus === 'huaxi' ? '100%' : '0%'}})"></view>
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="campus-choice {{campus === 'liangjiang' ? 'active' : ''}}" data-campus="liangjiang" bindtap="switchCampus">{{t.liangjiang}}</view>
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="campus-choice {{campus === 'huaxi' ? 'active' : ''}}" data-campus="huaxi" bindtap="switchCampus">{{t.huaxi}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="map-shortcuts">
+  <view hover-start-time="0" hover-stay-time="180" class="map-btn" hover-class="{{themeEffects ? 'tap-feedback map-btn-hover' : 'none'}}" bindtap="goLiangjiangMap">{{t.liangjiangMap}}</view>
+  <view hover-start-time="0" hover-stay-time="180" class="map-btn" hover-class="{{themeEffects ? 'tap-feedback map-btn-hover' : 'none'}}" bindtap="goHuaxiMap">{{t.huaxiMap}}</view>
+  <view hover-start-time="0" hover-stay-time="180" class="map-btn map-btn-center" hover-class="{{themeEffects ? 'tap-feedback map-btn-hover' : 'none'}}" bindtap="goTheme">{{isEn ? 'Theme' : '主题调整'}}</view>
+  <view hover-start-time="0" hover-stay-time="180" class="map-btn" hover-class="{{themeEffects ? 'tap-feedback map-btn-hover' : 'none'}}" bindtap="goCampusTimes">{{t.campusTimes}}</view>
+  <view hover-start-time="0" hover-stay-time="180" class="map-btn" hover-class="{{themeEffects ? 'tap-feedback map-btn-hover' : 'none'}}" bindtap="goCustom">{{t.customPlan}}</view>
+</view>
+
+<view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{isTeacher}}" class="teacher-entry liquid-control" bindtap="goTeacher">
+  <view class="teacher-entry-mark">师</view>
+  <view class="teacher-entry-copy">
+    <view class="teacher-entry-title">{{t.teacherWorkbench}}</view>
+    <view class="teacher-entry-tip">{{t.teacherWorkbenchTip}}</view>
+  </view>
+  <view class="teacher-entry-arrow">›</view>
+</view>
+
+<view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{holidayNoticeVisible}}" class="change-banner holiday-banner liquid-control" bindtap="openHolidayNotice">
+  <view class="change-badge holiday-badge">假</view>
+  <view class="change-copy">
+    <view class="change-title">{{t.holidayNoticeTitle}}</view>
+    <view class="change-summary">{{t.holidayNoticeSummary}}</view>
+  </view>
+  <view class="change-view">{{t.viewChanges}}</view>
+</view>
+
+<view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{hasData && changeSummary}}" class="change-banner liquid-control" bindtap="openCourseChanges">
+  <view class="change-badge">!</view>
+  <view class="change-copy">
+    <view class="change-title">{{t.scheduleChanged}}</view>
+    <view class="change-summary">{{changeSummary}}</view>
+  </view>
+  <view class="change-view">{{t.viewChanges}}</view>
+  <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="change-close" catchtap="dismissCourseChanges">×</view>
+</view>
+
+<view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{hasData && nextCourse}}" class="next-course" bindtap="goNextCourse">
+  <view class="next-mark">{{t.nextClass}}</view>
+  <view class="next-main">
+    <view class="next-name">{{nextCourse.name}}</view>
+    <view class="next-meta">
+      <view class="next-time-group">
+        <text class="next-start-time">{{nextCourse.startClock}}</text>
+        <text class="next-time-rest">–{{nextCourse.endClock}}</text>
+      </view>
+      <text class="next-place">{{nextCourse.place || t.roomPending}}</text>
+    </view>
+  </view>
+  <view class="next-status">{{nextCourse.statusLabel}} ›</view>
+</view>
+
+<!-- 正在同步课表：用进度条代替空态，避免"看起来没反应" -->
+<view wx:if="{{!hasData && syncing}}" class="card empty sync-card">
+  <view class="empty-title">{{syncStage || '正在同步课表'}}</view>
+  <view class="sync-track"><view class="sync-fill" style="width:{{syncProgress}}%"></view></view>
+  <view class="sync-percent">{{syncProgress}}%</view>
+  <view class="empty-tip">正在从学校拉取本学期课表，请稍候…</view>
+</view>
+
+<view wx:elif="{{!hasData && syncFailed}}" class="card empty sync-card">
+  <view class="empty-title">{{syncStage || '课表暂时取不到'}}</view>
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary" bindtap="retrySync">重新同步</button>
+  <view class="gap"></view>
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary button-stack" bindtap="goImport">
+    <text class="button-line">{{t.noAccount}}</text>
+    <text class="button-line button-note">{{t.pasteImport}}</text>
+  </button>
+</view>
+
+<view wx:elif="{{!hasData}}" class="card empty">
+  <image class="badge" src="/assets/logo.png" mode="widthFix" />
+  <view class="empty-title">{{t.emptyTitle}}</view>
+  <view class="empty-tip">{{t.emptyTip}}</view>
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary" bindtap="goSync">{{t.loginSync}}</button>
+  <view class="gap"></view>
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary button-stack" bindtap="goImport">
+    <text class="button-line">{{t.noAccount}}</text>
+    <text class="button-line button-note">{{t.pasteImport}}</text>
+  </button>
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary language-home-btn" bindtap="toggleLanguage">{{t.switchLanguage}}</button>
+  <view class="home-copyright">
+    <view>{{t.copyright}}</view>
+    <view class="copyright-note">{{t.unofficial}}</view>
+    <view class="copyright-note">{{t.icp}}</view>
+  </view>
+</view>
+
+<view wx:else class="grid-scroll liquid-surface" bindtouchstart="onGridTouchStart" bindtouchend="onGridTouchEnd">
+  <view class="grid">
+    <view class="gutter">
+      <view class="day-head gutter-head">{{t.period}}</view>
+      <view class="gutter-body">
+        <view class="slot" wx:for="{{slots}}" wx:key="n">
+          <view class="slot-n">{{item.n}}</view>
+          <view class="slot-t">{{item.start}}</view>
+          <view class="slot-t">{{item.end}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="day {{item.isToday ? (item.holidayType ? 'holiday-' + item.holidayType : 'today-column') : ''}}" wx:for="{{days}}" wx:for-index="di" wx:key="label">
+      <view class="day-head {{item.isToday ? 'today' : ''}}">
+        <view class="day-weekday">{{item.label}}</view>
+        <view class="day-date">{{item.date}}</view>
+        <view wx:if="{{item.holidayLabel}}" class="day-holiday-name holiday-label-{{item.holidayType}}">{{item.holidayLabel}}</view>
+      </view>
+      <view class="day-body">
+        <view class="slot-line" wx:for="{{slots}}" wx:for-index="si" wx:key="si"></view>
+        <view wx:if="{{item.isToday && nowLinePercent !== null}}" class="now-line" style="top:{{nowLinePercent}}%">
+          <view class="now-dot"></view>
+        </view>
+        <view hover-start-time="0" hover-stay-time="180"
+          wx:for="{{item.courses}}"
+          wx:for-index="ci"
+          wx:key="renderKey"
+          class="course c{{item.color}}"
+          hover-class="{{themeEffects ? 'tap-feedback course-hover' : 'none'}}"
+          style="top:{{item.topPercent}}%;height:calc({{item.heightPercent}}% - 3px)"
+          data-di="{{di}}"
+          data-ci="{{ci}}"
+          bindtap="onCourseTap"
+        >
+          <view class="c-name">{{item.name}}</view>
+          <view class="c-info">{{item.shortPlace}}</view>
+          <view wx:if="{{item.teacher}}" class="c-info c-teacher">{{item.teacher}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 向下滑动：今日动态（二课 · 考试 · 校园动态 · 快捷提醒） -->
+<view wx:if="{{hasData}}" class="today-feed">
+  <view class="feed-head">
+    <view class="feed-date">{{todayFeedTitle}}</view>
+    <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="feed-more liquid-control" bindtap="goSecondTab">{{isEn ? 'All activities ›' : '全部二课 ›'}}</view>
+  </view>
+
+  <view wx:if="{{countdownItem}}" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="countdown-card liquid-surface" bindtap="onCountdownTap">
+    <view class="countdown-top">
+      <text class="countdown-days">{{countdownItem.daysLabel}}</text>
+      <text class="countdown-title">{{countdownItem.title}}</text>
+      <view wx:if="{{countdownItem.extraCount > 0}}" class="countdown-extra">+{{countdownItem.extraCount}}</view>
+    </view>
+    <view class="countdown-sub">{{countdownItem.subtitle}}</view>
+    <view class="countdown-track">
+      <view class="countdown-fill" style="width:{{countdownItem.percent}}%"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{todayFeed.length}}" class="timeline">
+    <view wx:for="{{todayFeed}}" wx:key="id" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="tl-row" data-idx="{{index}}" bindtap="onFeedTap">
+      <view class="tl-time">
+        <text class="tl-start {{item.tone}}">{{item.startText}}</text>
+        <text wx:if="{{item.endText}}" class="tl-end">{{item.endText}}</text>
+      </view>
+      <view class="tl-card liquid-surface">
+        <view class="tl-ribbon tone-{{item.tone}}">
+          <view class="tl-dot"></view>
+        </view>
+        <view class="tl-body">
+          <view class="tl-tag-row">
+            <text class="tl-cat tone-text-{{item.tone}}">{{item.category}}</text>
+            <text wx:if="{{item.badge}}" class="tl-badge tone-bg-{{item.tone}}">{{item.badge}}</text>
+          </view>
+          <view class="tl-title">{{item.title}}</view>
+          <view wx:if="{{item.meta}}" class="tl-meta">{{item.meta}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="feed-empty liquid-surface">
+    <view class="feed-empty-title">{{campusSignedIn ? (isEn ? 'No activities or exams today' : '今天暂无二课或考试安排') : (isEn ? 'Sign in to see today’s Second Classroom' : '登录校园服务，下滑直看今日二课与校园动态')}}</view>
+    <view class="feed-empty-actions">
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="feed-pill liquid-control" bindtap="{{campusSignedIn ? 'goSecondTab' : 'goCampusSignIn'}}">{{campusSignedIn ? (isEn ? 'Browse Second Classroom' : '发现近期二课') : (isEn ? 'Sign in campus service' : '登录校园服务')}}</view>
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="feed-pill liquid-control" bindtap="goCustom">{{isEn ? '+ Add exam/event' : '+ 记一笔考试/日程'}}</view>
+    </view>
+  </view>
+
+  <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="reminder-strip liquid-surface" bindtap="goReminder">
+    <view class="reminder-icon" aria-hidden="true">
+      <image class="ui-icon ui-icon-md" src="/assets/icons/bell.svg" mode="aspectFit" />
+    </view>
+    <view class="reminder-copy">
+      <view class="reminder-title">{{isEn ? 'Class & exam reminders' : '课前与考试提醒'}}</view>
+      <view class="reminder-desc">{{reminderDesc}}</view>
+    </view>
+    <view class="reminder-cta">{{isEn ? 'Manage ›' : '去设置 ›'}}</view>
+  </view>
+
+  <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="campus-footer-link" bindtap="goCampusTimes">
+    {{campus === 'huaxi' ? (isEn ? 'Huaxi Campus Timetable ›' : '花溪校区作息 ›') : (isEn ? 'Liangjiang Campus Timetable ›' : '两江校区作息 ›')}}
+  </view>
+</view>
+
+<view wx:if="{{hasData}}" class="foot">
+  <view class="foot-tip">{{t.footTip}} · {{isEn ? 'Swipe left/right to switch week' : '左右滑动切换周次'}}</view>
+  <view class="foot-meta">{{t.copyright}} · {{t.icp}}</view>
+</view>
+</view>
+
+<view wx:if="{{detail}}" class="detail-mask" bindtap="closeDetail" catchtouchmove="noop">
+  <view class="detail-sheet liquid-surface" catchtap="noop">
+    <view class="glass-handle"></view>
+    <scroll-view scroll-y enhanced show-scrollbar="{{false}}" class="detail-scroll">
+      <view class="detail-header">
+        <view class="detail-badge c{{detail.color}}">{{detail.exam ? t.examDetails : t.details}}</view>
+        <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="detail-x" aria-label="{{t.close}}" bindtap="closeDetail">×</view>
+      </view>
+      <view class="detail-name">{{detail.name}}</view>
+      <view class="detail-row" wx:if="{{!detail.exam && detail.className}}">
+        <view class="dk">{{t.className}}</view>
+        <view class="dv">{{detail.className}}</view>
+      </view>
+      <view class="detail-row" wx:if="{{!detail.exam}}">
+        <view class="dk">{{t.weeks}}</view>
+        <view class="dv">{{detail.weeksLabel}}</view>
+      </view>
+      <view class="detail-row" wx:if="{{!detail.exam}}">
+        <view class="dk">{{t.periods}}</view>
+        <view class="dv">{{detail.timeLabel}}</view>
+      </view>
+      <view class="detail-row" wx:if="{{!detail.exam}}">
+        <view class="dk">{{t.teacher}}</view>
+        <view class="dv">{{detail.teacher || "—"}}</view>
+      </view>
+      <view class="detail-row detail-row-flex">
+        <view class="detail-row-main">
+          <view class="dk">{{t.room}}</view>
+          <view class="dv">{{detail.place || "—"}}</view>
+        </view>
+        <view wx:if="{{detail.place}}" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="copy-pill liquid-control" bindtap="copyDetailPlace">{{isEn ? 'Copy' : '复制'}}</view>
+      </view>
+      <view class="detail-row" wx:if="{{detail.exam}}">
+        <view class="dk">{{t.examDate}}</view>
+        <view class="dv">{{detail.examDate}}</view>
+      </view>
+      <view class="detail-row" wx:if="{{detail.exam}}">
+        <view class="dk">{{t.examTime}}</view>
+        <view class="dv">{{detail.examTime}}</view>
+      </view>
+      <view class="detail-row" wx:if="{{detail.exam && detail.seat}}">
+        <view class="dk">{{t.seat}}</view>
+        <view class="dv">{{detail.seat}}</view>
+      </view>
+    </scroll-view>
+    <view class="detail-actions">
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary detail-action" bindtap="addDetailToCalendar">{{t.addCalendar}}</button>
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary detail-action" bindtap="closeDetail">{{t.close}}</button>
+    </view>
+  </view>
+</view>
+
+<!-- 课表右侧的小理形象：点击打开半屏对话 -->
+<view wx:if="{{hasData && !detail && !xiaoliOpen}}" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="xiaoli-peek" aria-role="button" aria-label="{{isEn ? 'Xiaoli AI assistant' : '小理 AI 助手'}}" bindtap="openXiaoli">
+  <image class="xiaoli-peek-img" src="/assets/xiaoli/peek.png" mode="widthFix" />
+</view>
+
+<!-- 小理半屏对话面板：复用详情弹层的玻璃遮罩与入场动效 -->
+<view wx:if="{{xiaoliOpen}}" class="detail-mask" bindtap="closeXiaoli" catchtouchmove="noop">
+  <view class="detail-sheet xiaoli-sheet liquid-surface" catchtap="noop">
+    <view class="glass-handle"></view>
+    <view class="xiaoli-sheet-head">
+      <image class="xiaoli-sheet-avatar" src="/assets/xiaoli/avatar.png" mode="aspectFit" />
+      <view class="xiaoli-sheet-name">{{isEn ? 'Xiaoli' : '小理'}}</view>
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="xiaoli-sheet-clear liquid-control" bindtap="onXiaoliClear">{{isEn ? 'Clear' : '清空'}}</view>
+      <view hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="detail-x" aria-label="{{t.close}}" bindtap="closeXiaoli">×</view>
+    </view>
+    <view class="xiaoli-sheet-body">
+      <xiaoli-chat id="xiaoli-chat" embedded theme-effects="{{themeEffects}}" />
+    </view>
+  </view>
+</view>

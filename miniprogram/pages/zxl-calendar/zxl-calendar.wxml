@@ -1,0 +1,18 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page">
+  <view wx:if="{{!signedIn}}" class="zxl-card">
+    <view class="zxl-title">校历</view>
+    <view class="zxl-hint">登录后使用。</view>
+    <button class="zxl-btn" bindtap="goLogin">登录</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{error}}" class="zxl-card"><view class="err">{{error}}</view></view>
+    <view wx:if="{{loading}}" class="zxl-card"><view class="zxl-hint">正在加载校历…</view></view>
+    <view wx:if="{{!loading && days.length === 0}}" class="zxl-card"><view class="zxl-hint">暂无校历调整（停课/调休）</view></view>
+    <view wx:for="{{days}}" wx:key="date" class="zxl-card day {{item.swap ? 'swap' : 'off'}}">
+      <view class="date">{{item.date}} <text class="tag">{{item.typeText}}</text></view>
+      <view class="note">{{item.note}}</view>
+      <view wx:if="{{item.swap}}" class="zxl-hint">补 {{item.followsText}} 的课</view>
+    </view>
+  </block>
+</view>

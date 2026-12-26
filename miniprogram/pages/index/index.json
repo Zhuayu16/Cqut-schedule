@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "重理工课表",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "xiaoli-chat": "/components/xiaoli-chat/xiaoli-chat"
+  }
+}

@@ -1,0 +1,3 @@
+.service-card { margin: 20rpx 24rpx; }
+.service-title { color: var(--theme-ink, #0b308e); font-size: 36rpx; font-weight: 700; }
+.service-hint { margin: 14rpx 0 22rpx; color: #435571; line-height: 1.55; }

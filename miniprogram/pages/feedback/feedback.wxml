@@ -1,0 +1,49 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="card">
+  <view class="title">{{t.title}}</view>
+  <view class="tip">{{t.tip}}</view>
+
+  <textarea
+    class="desc"
+    value="{{text}}"
+    bindinput="onInput"
+    maxlength="500"
+    placeholder="{{t.placeholder}}"
+  ></textarea>
+  <view class="count">{{text.length}}/500</view>
+
+  <view class="grid">
+    <view class="img-item" wx:for="{{images}}" wx:for-index="pi" wx:key="*this">
+      <image hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" src="{{item}}" mode="aspectFill" class="img" data-i="{{pi}}" bindtap="previewImage" />
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="del" data-i="{{pi}}" catchtap="removeImage">×</view>
+    </view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:if="{{images.length < 9}}" class="img-item add" bindtap="chooseImages">＋</view>
+  </view>
+
+  <view class="video-row">
+    <view wx:if="{{video}}" class="video-item">
+      <video src="{{video}}" class="video" object-fit="contain"></video>
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="del" bindtap="removeVideo">×</view>
+    </view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" wx:else class="video-add" bindtap="chooseVideo">{{t.addVideo}}</view>
+  </view>
+
+  <view class="consent-row">
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="consent-box {{agreed ? 'on' : ''}}" bindtap="toggleAgree">
+      <text wx:if="{{agreed}}" class="consent-check">✓</text>
+    </view>
+    <view class="consent-copy">
+      <text hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="toggleAgree">{{t.consentPrefix}}</text>
+      <text hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="consent-link" catchtap="openPrivacyPolicy">{{t.privacyPolicy}}</text>
+      <text>{{t.consentSuffix}}</text>
+    </view>
+  </view>
+
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary" loading="{{submitting}}" bindtap="submit">
+    {{submitting ? t.submitting : t.submit}}
+  </button>
+</view>
+
+<view class="card">
+  <view class="tip">{{t.emailTip}}</view>
+</view>

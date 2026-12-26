@@ -1,0 +1,429 @@
+@import "../../styles/zxl.wxss";
+
+.work-page {
+  padding: 20rpx 22rpx calc(34rpx + var(--main-tab-space));
+}
+
+/* 顶部个性化深色折射液态玻璃仪表盘 Hero */
+.hero-card {
+  padding: 28rpx 26rpx 24rpx;
+  margin-bottom: 20rpx;
+  background: var(--glass-hero) !important;
+  border: 1rpx solid rgba(255, 255, 255, .36) !important;
+  box-shadow: var(--glass-hero-shadow) !important;
+  color: #fff;
+}
+
+.hero-greeting {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .80);
+}
+
+.hero-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 6rpx;
+}
+
+.hero-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: .5rpx;
+}
+
+.hero-login-pill {
+  flex-shrink: 0;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 700;
+  background: rgba(255, 255, 255, .20) !important;
+  border: 1rpx solid rgba(255, 255, 255, .38) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+.term-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22rpx;
+}
+
+.term-progress-text {
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, .84);
+  font-weight: 500;
+}
+
+.term-progress-pct {
+  font-size: 24rpx;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.term-bar {
+  margin-top: 10rpx;
+  height: 10rpx;
+  background: rgba(255, 255, 255, .20);
+  border-color: rgba(255, 255, 255, .28);
+}
+
+.term-bar .zxl-bar-in {
+  background: linear-gradient(90deg, rgba(255, 255, 255, .86), #ffffff);
+  box-shadow: 0 0 12rpx rgba(255, 255, 255, .55);
+}
+
+/* 三栏实时核心指标（深色晶体卡内悬浮磨砂白玻璃块） */
+.hero-metrics {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+.hero-metric {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  padding: 16rpx 14rpx;
+  border: 1rpx solid rgba(255, 255, 255, .26);
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, .15);
+  box-shadow: inset 0 1.5rpx 1rpx rgba(255, 255, 255, .28);
+}
+
+.hm-val {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-accent {
+  color: #ffe8a3;
+  font-size: 34rpx;
+}
+
+.hm-lbl {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, .82);
+}
+
+.work-tabs .zxl-tab { padding-left: 4rpx; padding-right: 4rpx; }
+.service-card { padding: 18rpx; }
+
+/* 校园工具保持两列，便于长标题和说明换行。 */
+.quick-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.qs-item {
+  min-width: 0;
+  min-height: 92rpx;
+  display: grid;
+  grid-template-columns: 60rpx minmax(0, 1fr);
+  column-gap: 14rpx;
+  align-items: center;
+  padding: 16rpx 14rpx;
+  box-sizing: border-box;
+  background: var(--glass-field);
+  border: 1rpx solid var(--glass-rim);
+  border-radius: 22rpx;
+}
+
+.qs-icon {
+  grid-row: span 2;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qs-title {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--glass-text);
+}
+
+.qs-sub {
+  font-size: 21rpx;
+  color: var(--glass-subtle);
+}
+
+/* 纵向分区标题 */
+.sec-block {
+  margin-top: 10rpx;
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 4rpx 8rpx 14rpx;
+}
+
+.sec-title {
+  font-size: 31rpx;
+  font-weight: 700;
+  color: var(--glass-text);
+}
+
+.sec-meta {
+  font-size: 22rpx;
+  color: var(--glass-subtle);
+}
+
+/* 温暖空态卡 */
+.empty-state {
+  padding: 44rpx 32rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-dash {
+  width: 56rpx;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: var(--glass-divider);
+  margin-bottom: 18rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--glass-text);
+}
+
+.empty-copy {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--glass-muted);
+  line-height: 1.65;
+  max-width: 520rpx;
+}
+
+/* 成绩与考试列表 */
+.academic-card, .compact-list-card {
+  padding: 24rpx 26rpx;
+}
+
+.stat-grid {
+  display: flex;
+  gap: 12rpx;
+}
+
+.stat-pill {
+  flex: 1;
+  padding: 14rpx 10rpx;
+  border-radius: 22rpx;
+  background: var(--glass-field);
+  border: 1rpx solid var(--glass-rim);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.empty-cta {
+  margin-top: 24rpx;
+}
+
+.stat-val { font-size: 30rpx; font-weight: 800; color: var(--glass-text); font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 21rpx; color: var(--glass-muted); }
+
+.credit-list { margin-top: 14rpx; }
+.credit-ok { color: var(--glass-ok-text); font-weight: 700; }
+
+.term-filter {
+  width: 100%;
+  margin: 18rpx 0 8rpx;
+  white-space: nowrap;
+}
+
+.term-filter-inner { display: inline-flex; gap: 12rpx; }
+
+.term-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--glass-muted);
+}
+
+.term-chip.active {
+  color: var(--theme-on-primary, #fff);
+  background: var(--glass-action);
+  border-color: rgba(255, 255, 255, .52);
+  box-shadow: var(--glass-action-shadow);
+}
+
+.grade-list { margin-top: 8rpx; }
+
+.grade-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--glass-divider);
+}
+
+.grade-row:last-child { border-bottom: 0; }
+
+.grade-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5rpx;
+}
+
+.grade-name {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: var(--glass-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grade-meta {
+  font-size: 22rpx;
+  color: var(--glass-muted);
+}
+
+.expand-btn {
+  margin-top: 14rpx;
+  padding: 14rpx 0 4rpx;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--theme-ink, #0b308e);
+  border-top: 1rpx solid var(--glass-divider);
+}
+
+/* 评教卡 */
+.eval-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.eval-copy { flex: 1; min-width: 0; }
+.eval-title { font-size: 28rpx; font-weight: 700; color: var(--glass-text); }
+
+/* 一键完成自动化中心 */
+.auto-center {
+  padding: 8rpx 26rpx;
+}
+
+.ac-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--glass-divider);
+}
+
+.ac-row:last-child { border-bottom: 0; }
+
+.zxl-card.ac-row {
+  padding: 22rpx 28rpx;
+  margin-bottom: 18rpx;
+}
+
+.ac-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--glass-text);
+}
+
+.ac-status {
+  flex-shrink: 0;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: var(--glass-subtle);
+}
+
+/* 个人名片与校区切换 */
+.profile-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 26rpx;
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  min-height: 64rpx;
+}
+
+.profile-icon-wrap {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 16rpx;
+  background: var(--glass-accent-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.profile-label { font-size: 28rpx; font-weight: 700; color: var(--glass-text); }
+
+.campus-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 62rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.local-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 8rpx;
+}
+
+.local-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 62rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 缓存条：离线时提醒并可一键重试（语义令牌） */
+.cache-bar { display: flex; justify-content: space-between; align-items: center; margin: -8rpx 0 18rpx;
+  padding: 14rpx 20rpx; border-radius: 16rpx; background: var(--glass-warn-bg); font-size: 22rpx; color: var(--glass-warn-text); }
+.cache-retry { color: var(--theme-ink, #0b308e); font-weight: 700; white-space: nowrap; padding: 6rpx 10rpx; }

@@ -1,0 +1,74 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="page-wrap">
+  <view class="campus-tabs" role="tablist" aria-label="{{t.selectCampus}}">
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}"
+      class="campus-tab liquid-control {{campus === 'liangjiang' ? 'active' : ''}}"
+      data-campus="liangjiang"
+      bindtap="selectCampus"
+    >{{t.liangjiangCampus}}</button>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}"
+      class="campus-tab liquid-control {{campus === 'huaxi' ? 'active' : ''}}"
+      data-campus="huaxi"
+      bindtap="selectCampus"
+    >{{t.huaxiCampus}}</button>
+  </view>
+
+  <view class="map-card liquid-surface">
+    <view class="map-title">{{current.name}}</view>
+    <view class="map-tip">{{current.tip}}</view>
+    <image hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}"
+      class="campus-map"
+      src="{{current.image}}"
+      mode="widthFix"
+      bindtap="previewMap"
+      show-menu-by-longpress
+    />
+    <view class="zoom-tip">{{t.zoomTip}}</view>
+  </view>
+
+  <view class="location-card liquid-surface">
+    <view class="location-head">
+      <view>
+        <view class="location-title">{{t.live}}</view>
+        <view class="location-status">{{locationStatus}}</view>
+      </view>
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="location-btn {{locating ? 'stop' : ''}}" loading="{{requesting}}" disabled="{{requesting}}" bindtap="toggleLocation">
+        {{requesting ? t.locating : (locating ? t.pause : (permissionDenied ? t.authorize : (hasLocation ? t.relocate : t.start)))}}
+      </button>
+    </view>
+
+    <map
+      wx:if="{{hasLocation && !previewOpen}}"
+      class="live-map"
+      latitude="{{latitude}}"
+      longitude="{{longitude}}"
+      scale="17"
+      show-location
+      enable-zoom
+      enable-scroll
+    ></map>
+    <view wx:elif="{{!hasLocation}}" class="location-placeholder">
+      <view class="location-pin">⌖</view>
+      <view>{{permissionDenied ? t.enableRetry : t.preparing}}</view>
+    </view>
+    <view wx:if="{{hasLocation}}" class="accuracy">
+      {{locating ? t.liveUpdating : t.paused}}{{accuracy ? (isEn ? " · Accuracy about " + accuracy + " m" : " · 精度约 " + accuracy + " 米") : ""}}
+    </view>
+  </view>
+
+  <view class="map-actions">
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="official-btn liquid-control" role="button" aria-label="{{t.openCampusMap}}" bindtap="openCampusInMap">{{t.openCampusMap}} · {{current.name}}</view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="official-btn copy-link-btn liquid-control" role="button" aria-label="{{t.copyOfficial}}" bindtap="copyOfficialLink">{{t.copyOfficial}}</view>
+  </view>
+
+</view>
+
+<view wx:if="{{previewOpen}}" class="preview-mask" catchtouchmove="noop">
+  <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="preview-close" bindtap="closePreview">×</view>
+  <movable-area class="preview-area">
+    <movable-view class="preview-movable" direction="all" scale scale-min="1" scale-max="5" scale-value="1" out-of-bounds>
+      <image class="preview-image" src="{{current.image}}" mode="widthFix" binderror="previewImageError" />
+    </movable-view>
+  </movable-area>
+  <view class="preview-tip">{{t.previewTip}}</view>
+</view>

@@ -1,0 +1,28 @@
+.heading { font-size: 34rpx; font-weight: 700; color: var(--glass-text); }
+.meta, .empty { margin: 14rpx 0; font-size: 24rpx; color: var(--glass-muted); line-height: 1.6; }
+.change-item { margin: 22rpx 0; padding: 22rpx 0 0; border-top: 1rpx solid var(--glass-divider); }
+.name { font-size: 29rpx; font-weight: 700; color: var(--glass-text); }
+.tag {
+  display: inline-block;
+  margin: 10rpx 0;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: var(--glass-accent-bg);
+  color: var(--theme-ink, #0B308E);
+  font-size: 22rpx;
+  font-weight: 600;
+}
+.before, .after {
+  display: flex;
+  flex-direction: column;
+  padding: 18rpx 20rpx;
+  margin: 12rpx 0;
+  border-radius: 22rpx;
+  border: 1rpx solid rgba(255, 255, 255, .72);
+  white-space: pre-line;
+  line-height: 1.7;
+  font-size: 24rpx;
+}
+.before { background: var(--glass-danger-bg); color: var(--glass-danger-text); }
+.after { background: var(--glass-ok-bg); color: var(--glass-ok-text); }
+.label { font-weight: 700; margin-bottom: 4rpx; }

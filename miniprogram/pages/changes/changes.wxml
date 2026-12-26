@@ -1,0 +1,18 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="card">
+  <view class="heading">{{isEn ? 'Schedule changes' : '课表变动对比'}}</view>
+  <view class="meta" wx:if="{{termLabel || at}}">{{termLabel}}{{termLabel && at ? ' · ' : ''}}{{at}}</view>
+  <view class="meta">{{isEn ? 'This is the latest comparison, not a complete change history.' : '这里显示最近一次有变动的同步对比，不是完整历史。'}}</view>
+  <view wx:if="{{hasCalendarRecords}}" class="before">
+    <view>{{isEn ? 'Previously added calendar reminders do not update automatically.' : '已添加的手机日历不会自动跟随调课更新，请检查旧日程。'}}</view>
+    <button class="btn-secondary" bindtap="goCalendar" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Check calendar reminders' : '检查日历提醒'}}</button>
+  </view>
+  <view wx:if="{{!items.length}}" class="empty">{{isEn ? 'No unread changes for this term.' : '当前学期暂无待查看的变动。'}}</view>
+  <view class="change-item" wx:for="{{items}}" wx:key="id">
+    <view class="name">{{item.name}}</view>
+    <view class="tag">{{item.label}}</view>
+    <view class="before" wx:if="{{item.type !== 'added'}}"><text class="label">{{isEn ? 'Before' : '变动前'}}</text><text selectable>{{item.before}}</text></view>
+    <view class="after" wx:if="{{item.type !== 'removed'}}"><text class="label">{{isEn ? 'After' : '变动后'}}</text><text selectable>{{item.after}}</text></view>
+  </view>
+  <button wx:if="{{items.length}}" class="btn-primary" bindtap="acknowledge" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Mark as read' : '已查看，清除提示'}}</button>
+</view>

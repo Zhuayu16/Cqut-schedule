@@ -1,0 +1,38 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="card">
+  <view class="title">{{t.title}}</view>
+  <view class="steps">{{t.steps}}</view>
+  <textarea
+    class="paste"
+    value="{{text}}"
+    bindinput="onInput"
+    maxlength="-1"
+    placeholder="{{t.placeholder}}"
+  ></textarea>
+  <view class="row">
+    <text class="label">{{t.copiedWeek}}</text>
+    <picker mode="selector" range="{{weekNoOptions}}" value="{{weekNo - 1}}" bindchange="onWeekNoChange">
+      <view class="value">{{isEn ? 'Week ' + weekNo : '第 ' + weekNo + ' 周'}} ▾</view>
+    </picker>
+  </view>
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary" bindtap="parse">{{t.parse}}</button>
+  <view class="gap"></view>
+  <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-del" bindtap="deleteImported">{{isEn ? 'Delete imported timetable (' + courseCount + ' courses)' : '删除已导入的课表（' + courseCount + ' 门）'}}</button>
+</view>
+
+<view class="card">
+  <view class="title">{{t.termSettings}}</view>
+  <view class="row">
+    <text class="label">{{t.currentTerm}}</text>
+    <picker mode="selector" range="{{termLabels}}" value="{{termIndex}}" bindchange="onTermChange">
+      <view class="value">{{termLabels[termIndex]}} ▾</view>
+    </picker>
+  </view>
+  <view class="row">
+    <text class="label">{{t.firstWeek}}</text>
+    <picker mode="date" value="{{termStart}}" bindchange="onTermStart">
+      <view class="value">{{termStart || t.chooseDate}} ▾</view>
+    </picker>
+  </view>
+  <view class="tip">{{t.termTip}}</view>
+</view>

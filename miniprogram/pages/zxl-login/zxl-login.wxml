@@ -1,0 +1,41 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="page">
+  <view class="hero" bindlongpress="showDiagnose">
+    <view class="brand">校园服务</view>
+    <view class="sub">重庆理工大学</view>
+  </view>
+
+  <view class="card">
+    <view class="field {{idError ? 'field-error' : ''}}">
+      <text class="label">学号</text>
+      <input class="input" type="number" maxlength="13" value="{{studentId}}"
+             placeholder="8–13 位学号" bindinput="onId" />
+    </view>
+    <view wx:if="{{idError}}" class="err">{{idError}}</view>
+
+    <view class="field {{pwdError ? 'field-error' : ''}}">
+      <text class="label">密码</text>
+      <view class="pwd-row">
+        <input class="input" password="{{!showPwd}}" value="{{password}}"
+               placeholder="统一身份认证密码" bindinput="onPwd" />
+        <text class="eye" bindtap="togglePwd">{{showPwd ? '隐藏' : '显示'}}</text>
+      </view>
+    </view>
+    <view wx:if="{{pwdError}}" class="err">{{pwdError}}</view>
+
+    <view wx:if="{{formError}}" class="err err-form">{{formError}}</view>
+
+    <view class="agree" bindtap="toggleAgree">
+      <view class="checkbox {{agreed ? 'checkbox-on' : ''}}">{{agreed ? '✓' : ''}}</view>
+      <text class="agree-text">我已阅读并同意《用户协议》与《隐私政策》，账号仅用于本人校园数据同步</text>
+    </view>
+    <view wx:if="{{agreeHint}}" class="err">请先勾选同意</view>
+
+    <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="submit">
+      {{busy ? (stage || '登录中…') : '登录'}}
+    </button>
+
+    <view class="guest" bindtap="browseAsGuest">先看看（游客浏览）</view>
+    <view class="tip">密码仅用于换取校园会话，不会保存在本地</view>
+  </view>
+</view>

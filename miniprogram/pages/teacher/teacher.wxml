@@ -1,0 +1,58 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="teacher-page">
+  <view wx:if="{{!allowed}}" class="empty-card liquid-surface">
+    <view class="empty-title">{{t.teacherOnly}}</view>
+    <view class="empty-copy">{{t.teacherOnlyTip}}</view>
+  </view>
+
+  <block wx:else>
+    <view class="hero liquid-surface">
+      <view class="eyebrow">TEACHER TOOLS</view>
+      <view class="hero-title">{{t.adjustTitle}}</view>
+      <view class="hero-copy">{{t.localOnly}}</view>
+    </view>
+
+    <view wx:if="{{!courses.length}}" class="empty-card liquid-surface">
+      <view class="empty-title">{{t.noCourse}}</view>
+      <view class="empty-copy">{{t.syncFirst}}</view>
+    </view>
+
+    <view wx:else class="form-card liquid-surface">
+      <view class="section-title">{{t.chooseCourse}}</view>
+      <picker range="{{courseOptions}}" range-key="label" value="{{courseIndex}}" bindchange="onCourseChange">
+        <view class="picker-box picker-course">{{courseOptions[courseIndex].label}} <text>⌄</text></view>
+      </picker>
+      <view class="course-meta">{{selectedMeta}}</view>
+
+      <view class="section-title section-gap">{{t.targetTime}}</view>
+      <view class="picker-grid">
+        <picker range="{{weekOptions}}" value="{{weekIndex}}" data-field="weekIndex" bindchange="onPicker">
+          <view class="picker-box">{{t.week}} {{weekOptions[weekIndex]}}{{t.weekSuffix}}</view>
+        </picker>
+        <picker range="{{weekdays}}" value="{{dayIndex}}" data-field="dayIndex" bindchange="onPicker">
+          <view class="picker-box">{{weekdays[dayIndex]}}</view>
+        </picker>
+        <picker range="{{periods}}" value="{{startIndex}}" data-field="startIndex" bindchange="onPicker">
+          <view class="picker-box">{{periods[startIndex]}}</view>
+        </picker>
+        <input class="field" value="{{targetPlace}}" data-field="targetPlace" bindinput="onInput" placeholder="{{t.targetPlace}}" />
+      </view>
+
+      <textarea class="reason" value="{{reason}}" data-field="reason" bindinput="onInput" maxlength="200" placeholder="{{t.reasonPlaceholder}}" />
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary check-btn" bindtap="checkAdjustment">{{t.checkAndGenerate}}</button>
+    </view>
+
+    <view wx:if="{{checked}}" class="result-card liquid-surface {{conflict ? 'has-conflict' : 'is-safe'}}">
+      <view class="result-head">
+        <view class="result-dot"></view>
+        <view class="result-title">{{conflict ? t.conflictFound : t.noConflictTitle}}</view>
+      </view>
+      <view class="result-copy">{{conflictText}}</view>
+      <view wx:if="{{conflict}}" class="result-note">{{t.conflictTip}}</view>
+      <view class="draft">{{draft}}</view>
+      <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-secondary copy-btn" bindtap="copyDraft">{{t.copyDraft}}</button>
+    </view>
+
+    <view class="safety-note">{{t.safetyNote}}</view>
+  </block>
+</view>

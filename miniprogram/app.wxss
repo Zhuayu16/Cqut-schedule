@@ -1,0 +1,172 @@
+@import "styles/glass-tokens.wxss";
+
+page {
+  min-height: 100%;
+  background: #f5f7fb;
+  font-size: 28rpx;
+  color: var(--glass-text);
+  --main-tab-space: calc(148rpx + env(safe-area-inset-bottom));
+}
+
+.badge {
+  display: block;
+  width: 600rpx;
+  max-width: 100%;
+  height: auto;
+  margin: 4rpx auto 24rpx;
+}
+
+.card, .liquid-surface {
+  background: var(--glass-card);
+  border: 1rpx solid var(--glass-rim);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+}
+.card { position: relative; margin: 20rpx; padding: 28rpx; }
+
+.btn-primary, .btn-secondary, .btn-plain, .liquid-control {
+  border: 1rpx solid var(--glass-rim);
+  box-shadow: var(--glass-control-shadow);
+}
+button.btn-primary:not([size='mini']),
+button.btn-secondary:not([size='mini']),
+button.btn-plain:not([size='mini']) {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.btn-primary, .btn-secondary, .btn-plain {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 88rpx;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+  border-radius: 999rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.btn-primary {
+  color: var(--theme-on-primary, #fff);
+  background: var(--glass-action);
+  border-color: rgba(255, 255, 255, .64);
+  box-shadow: var(--glass-action-shadow);
+}
+.btn-secondary, .liquid-control {
+  color: var(--theme-ink, #0b308e);
+  background: var(--glass-control);
+}
+.btn-plain {
+  color: var(--glass-muted);
+  background: var(--glass-field);
+  border-color: rgba(255, 255, 255, .82);
+  box-shadow: inset 0 1.5rpx 1rpx rgba(255, 255, 255, .94), 0 4rpx 12rpx rgba(15, 23, 42, .06);
+}
+.btn-primary::after, .btn-secondary::after, .btn-plain::after { border: 0; }
+
+/* 高通透低雾度真折射玻璃层（对齐 liquidglass.onemorethink.dev 的通透透镜感） */
+@supports (backdrop-filter: blur(8px)) {
+  .card, .liquid-surface {
+    background: var(--glass-card-blur);
+    -webkit-backdrop-filter: blur(14rpx) saturate(175%);
+    backdrop-filter: blur(14rpx) saturate(175%);
+  }
+  .btn-secondary, .liquid-control {
+    background: var(--glass-control-blur);
+    -webkit-backdrop-filter: blur(12rpx) saturate(185%);
+    backdrop-filter: blur(12rpx) saturate(185%);
+  }
+  .btn-plain {
+    -webkit-backdrop-filter: blur(10rpx) saturate(160%);
+    backdrop-filter: blur(10rpx) saturate(160%);
+  }
+}
+
+/* 水滴膨胀回弹微动效（Swells under the pointer） */
+button, .liquid-control, .theme-option {
+  transition: transform var(--press-duration, 180ms) cubic-bezier(.22, 1.35, .36, 1),
+    filter var(--press-duration, 180ms) ease-out,
+    box-shadow var(--press-duration, 180ms) ease-out,
+    background var(--press-duration, 180ms) ease-out;
+}
+.tap-feedback.tap-feedback {
+  transform: scale(var(--press-swell, 1.032));
+  filter: brightness(var(--press-brightness, 1.06));
+}
+.liquid-control:active {
+  transform: scale(var(--press-swell, 1.035));
+  filter: brightness(var(--press-brightness, 1.06));
+  box-shadow: var(--glass-lens-shadow);
+}
+button[disabled] { transform: none; filter: none; opacity: .56; }
+
+.button-stack { flex-direction: column; padding: 18rpx 28rpx; line-height: 1.3; }
+.button-line { display: block; }
+.button-note { margin-top: 5rpx; font-size: 23rpx; font-weight: 500; opacity: .82; }
+
+.glass-handle {
+  width: 76rpx;
+  height: 8rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 999rpx;
+  background: rgba(15, 23, 42, .18);
+}
+
+/* 矢量图标统一尺寸与对齐 */
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.ui-icon-sm { width: var(--icon-sm, 28rpx); height: var(--icon-sm, 28rpx); }
+.ui-icon-md { width: var(--icon-md, 36rpx); height: var(--icon-md, 36rpx); }
+.ui-icon-lg { width: var(--icon-lg, 44rpx); height: var(--icon-lg, 44rpx); }
+
+/* 骨架屏（异步加载态，遵循 reduced-motion） */
+.glass-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16rpx;
+  background: linear-gradient(
+    90deg,
+    var(--glass-skeleton-base, rgba(15, 23, 42, .06)) 25%,
+    var(--glass-skeleton-shine, rgba(255, 255, 255, .72)) 50%,
+    var(--glass-skeleton-base, rgba(15, 23, 42, .06)) 75%
+  );
+  background-size: 200% 100%;
+  animation: glassShimmer 1.4s ease-in-out infinite;
+}
+.skeleton-line { height: 24rpx; width: 100%; border-radius: 12rpx; }
+.skeleton-line.short { width: 42%; }
+.skeleton-line.mid { width: 68%; }
+.skeleton-title { height: 34rpx; width: 62%; border-radius: 14rpx; }
+.skeleton-pill { height: 42rpx; width: 120rpx; border-radius: 999rpx; }
+
+@keyframes glassShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.main-tab-spacer { height: var(--main-tab-space); }
+
+/* 遵循系统减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  button, .liquid-control, .theme-option {
+    transition: none !important;
+  }
+  .tap-feedback.tap-feedback,
+  .liquid-control:active {
+    transform: none !important;
+  }
+  .glass-skeleton {
+    animation: none !important;
+  }
+}

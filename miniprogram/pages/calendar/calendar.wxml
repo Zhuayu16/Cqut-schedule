@@ -1,0 +1,22 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="card">
+  <view class="heading">{{isEn ? 'Phone calendar reminders' : '手机日历提醒'}}</view>
+  <view class="note">{{isEn ? 'Uses your saved advance time. No WeChat subscription needed. No automatic resync: changed or cancelled classes require manual removal of old entries in the phone calendar.' : '使用已设置的提前提醒时间，无需微信逐条订阅。不会自动同步：调课或停课后，须手动删除手机日历中的旧日程。'}}</view>
+  <picker range="{{rangeLabels}}" value="{{rangeIndex}}" bindchange="changeRange" disabled="{{busy}}"><view class="range">{{rangeLabels[rangeIndex]}} ▾</view></picker>
+  <view class="note">{{isEn ? 'New entries' : '待添加'}}：{{count}}</view>
+  <view wx:if="{{staleRows.length}}" class="warning">
+    <view>{{isEn ? 'Outdated entries: remove these in your phone calendar first' : '检测到旧日程：请先在手机日历删除以下事项'}}</view>
+    <view class="row" wx:for="{{staleRows}}" wx:key="key">{{item.title}}<view>{{item.detail}}</view></view>
+    <button class="btn-secondary" disabled="{{busy}}" bindtap="clearStale" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'I removed them; clear tracking' : '已手动删除，清理旧记录'}}</button>
+  </view>
+  <button class="btn-primary" loading="{{busy}}" disabled="{{busy || !count || staleRows.length || error}}" bindtap="importEvents" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Add new reminders' : '添加日历提醒'}}</button>
+  <view class="note">{{progress}}</view><view class="warning" wx:if="{{error}}">{{error}}</view>
+  <button class="btn-secondary" disabled="{{busy}}" bindtap="refresh" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Recheck' : '重新检查'}}</button>
+  <view class="row" wx:for="{{rows}}" wx:key="key">
+    <view>{{item.title}}</view><view class="note">{{item.detail}}</view>
+    <view class="note">{{item.alarmLabel}}</view>
+    <view class="note">{{item.state === 'new' ? (isEn ? 'Not added' : '未添加') : item.state === 'added' ? (isEn ? 'Added on this device' : '本机已添加') : (isEn ? 'Check phone calendar; result unknown' : '结果待确认，请检查手机日历')}}</view>
+    <button wx:if="{{item.state === 'pending'}}" class="btn-secondary" data-key="{{item.key}}" disabled="{{busy}}" bindtap="clearUncertain" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Checked: entry absent, allow retry' : '已确认无此日程，允许重新添加'}}</button>
+  </view>
+  <view class="note">{{isEn ? 'Duplicate protection only covers entries recorded on this device. Reinstalling or resetting clears this tracking. Phone calendar permissions and notification settings still apply.' : '防重复只覆盖本机记录，不读取手机日历。重置或重装后记录会丢失；日历权限与通知设置仍需在手机开启。'}}</view>
+</view>

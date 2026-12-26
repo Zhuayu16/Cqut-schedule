@@ -1,0 +1,7 @@
+{
+  "name": "syncCloud",
+  "version": "1.0.0",
+  "description": "CQUT 课表实时同步:UIS 账密登录 → CAS 票据 → normalservice 课表",
+  "main": "index.js",
+  "dependencies": {}
+}

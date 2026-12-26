@@ -1,0 +1,14 @@
+<view class="nav-wrap {{modalOpen ? 'is-hidden' : ''}}" style="{{appearance}}">
+  <view class="nav" role="tablist">
+    <view class="nav-track">
+      <view wx:if="{{selectedIndex >= 0}}" class="nav-lens {{effects ? 'with-spring' : ''}}" style="transform:translateX({{selectedIndex * 100}}%)"></view>
+      <button wx:for="{{entries}}" wx:key="path" data-index="{{index}}" bindtap="switchPage"
+        class="nav-item {{current === item.path ? 'selected' : ''}}" hover-start-time="0" hover-stay-time="160"
+        hover-class="{{effects ? 'pressed' : 'none'}}"
+        aria-role="tab" aria-selected="{{current === item.path}}">
+        <image class="nav-icon" src="/assets/nav/{{item.icon}}.png" mode="aspectFit" />
+        <text class="nav-label">{{isEn ? item.en : item.zh}}</text>
+      </button>
+    </view>
+  </view>
+</view>

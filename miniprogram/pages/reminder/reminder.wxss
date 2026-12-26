@@ -1,0 +1,32 @@
+.page-wrap { padding: 20rpx 20rpx calc(44rpx + env(safe-area-inset-bottom)); }
+.glass-card { margin-bottom: 20rpx; padding: 28rpx; }
+.eyebrow { color: var(--theme-ink, #0B308E); font-size: 20rpx; font-weight: 700; letter-spacing: 4rpx; opacity: .75; }
+.title { margin: 8rpx 0 18rpx; color: var(--glass-text); font-size: 36rpx; font-weight: 700; }
+.rule { margin-top: 10rpx; color: var(--glass-muted); font-size: 24rpx; line-height: 1.65; }
+.section-title { margin-bottom: 12rpx; color: var(--glass-text); font-size: 30rpx; font-weight: 700; }
+.empty { padding: 36rpx 0; color: var(--glass-subtle); text-align: center; font-size: 24rpx; }
+.plan-row { display: flex; padding: 20rpx 0; border-top: 1rpx solid var(--glass-divider); }
+.plan-time { width: 190rpx; flex-shrink: 0; color: var(--theme-ink, #0B308E); font-size: 22rpx; font-weight: 700; line-height: 1.5; }
+.plan-main { flex: 1; min-width: 0; }
+.course { overflow: hidden; color: var(--glass-text); font-size: 27rpx; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.meta { margin-top: 5rpx; color: var(--glass-muted); font-size: 21rpx; }
+.change { margin-top: 7rpx; color: var(--theme-ink, #0B308E); font-size: 21rpx; font-weight: 600; line-height: 1.45; }
+.more { padding-top: 16rpx; color: var(--glass-subtle); text-align: center; font-size: 21rpx; }
+.subscribe { margin-top: 26rpx; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 16rpx; padding: 19rpx 0; border-top: 1rpx solid var(--glass-divider); color: var(--glass-text); font-size: 25rpx; }
+.setting-value {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: var(--glass-accent-bg);
+  color: var(--theme-ink, #0B308E);
+  font-weight: 700;
+  text-align: right;
+}
+.setting-tip { margin-top: 12rpx; color: var(--glass-subtle); font-size: 21rpx; line-height: 1.45; }
+.status-card { margin-top: 20rpx; }
+.status-card .btn-primary, .status-card .btn-secondary { margin-top: 18rpx; }
+.status-line { margin-top: 10rpx; color: var(--glass-muted); font-size: 23rpx; line-height: 1.5; }
+.status-error { margin-top: 12rpx; padding: 14rpx 18rpx; border-radius: 18rpx; background: var(--glass-danger-bg); color: var(--glass-danger-text); font-size: 22rpx; line-height: 1.5; }
+.limit-note { margin-top: 14rpx; padding: 16rpx 18rpx; border-radius: 18rpx; color: var(--glass-warn-text); background: var(--glass-warn-bg); border: 1rpx solid rgba(204, 134, 20, .22); font-size: 22rpx; line-height: 1.55; }
+.cancel-subscription { margin-top: 16rpx; color: var(--glass-danger-text); border-color: rgba(214, 64, 69, .24); }
+.privacy { margin: 18rpx 16rpx 0; color: var(--glass-subtle); font-size: 21rpx; line-height: 1.6; }

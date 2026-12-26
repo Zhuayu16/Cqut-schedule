@@ -1,0 +1,26 @@
+@import "../../styles/zxl.wxss";
+
+.kv { display: flex; justify-content: space-between; gap: 16rpx; padding: 12rpx 0; border-bottom: 1rpx solid #eef2f8; font-size: 26rpx; }
+.kv .k { color: #5b6b82; flex: 1; }
+.kv .v { color: #16233b; flex: 1; text-align: right; word-break: break-all; }
+.btn-row { display: flex; gap: 16rpx; margin: 16rpx 0; }
+.btn-row .zxl-btn { flex: 1; margin: 0; }
+.day .date { font-size: 30rpx; font-weight: 600; }
+.day .tag { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 20rpx; background: #eef2fb; color: #0b308e; margin-left: 10rpx; }
+.day.off .tag { background: #fdecec; color: #c0392b; }
+.day .note { margin-top: 8rpx; color: #33415c; }
+.cert .cert-head { display: flex; justify-content: space-between; align-items: center; }
+.cert .cert-name { font-size: 32rpx; font-weight: 700; }
+.cert .cert-date { font-size: 24rpx; color: #5b6b82; }
+.cert .cert-actions { display: flex; justify-content: space-between; margin-top: 12rpx; font-size: 26rpx; color: #0b308e; }
+.cert.on { border: 2rpx solid #0b308e; }
+.step { margin-top: 14rpx; }
+.step-title { font-size: 28rpx; font-weight: 600; }
+.link { color: #0b308e; margin-top: 12rpx; word-break: break-all; font-size: 26rpx; }
+.notice.unread .notice-title { font-weight: 700; }
+.notice .pin { font-size: 20rpx; background: #fdecec; color: #c0392b; padding: 2rpx 10rpx; border-radius: 8rpx; margin-right: 8rpx; }
+.notice-body { max-height: 700rpx; margin: 16rpx 0; font-size: 26rpx; color: #33415c; line-height: 1.6; }
+.zxl-tabs { display: flex; gap: 16rpx; margin-bottom: 16rpx; }
+.zxl-tab { flex: 1; text-align: center; padding: 16rpx 0; border-radius: 16rpx; background: #eef2fb; color: #33415c; }
+.zxl-tab.active { background: #0b308e; color: #fff; }
+.reg-title { font-size: 30rpx; font-weight: 600; margin-bottom: 6rpx; }

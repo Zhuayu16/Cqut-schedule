@@ -1,0 +1,36 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page">
+  <view wx:if="{{!signedIn}}" class="zxl-card">
+    <view class="zxl-title">证书与考试日历</view>
+    <view class="zxl-hint">登录后查看各项考试的时间与报名信息。</view>
+    <button class="zxl-btn" bindtap="goLogin">登录</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{error}}" class="zxl-err">{{error}}</view>
+    <view wx:if="{{loading}}" class="zxl-card"><view class="zxl-hint">正在加载证书目录…</view></view>
+    <view wx:for="{{items}}" wx:key="id" class="zxl-card cert {{item.followed ? 'on' : ''}}">
+      <view class="cert-head" data-id="{{item.id}}" bindtap="openDetail">
+        <text class="cert-name">{{item.short}}</text>
+        <text class="cert-date">{{item.date}} {{item.countdown}}</text>
+      </view>
+      <view class="zxl-hint">{{item.name}} · {{item.category}}</view>
+      <view class="cert-actions">
+        <text class="cert-follow" data-id="{{item.id}}" catchtap="toggleFollow">{{item.followed ? '★ 已关注' : '☆ 关注'}}</text>
+        <text class="cert-more" data-id="{{item.id}}" catchtap="openDetail">详情 ›</text>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{detail}}" class="zxl-mask" catchtouchmove="noop">
+    <view class="zxl-sheet">
+      <view class="zxl-sheet-title">{{detail.organizer || detail._id}}</view>
+      <view wx:if="{{detail.definition}}" class="zxl-hint">{{detail.definition}}</view>
+      <view wx:for="{{detail.steps}}" wx:key="index" class="step">
+        <view class="step-title">{{index + 1}}. {{item.title}} <text class="zxl-hint">{{item.timing}}</text></view>
+        <view class="zxl-hint">{{item.desc}}</view>
+      </view>
+      <view wx:for="{{detail.links}}" wx:key="index" class="link" data-url="{{item.url}}" bindtap="copyLink">{{item.label || item.url}}（点按复制链接）</view>
+      <view class="zxl-close" bindtap="closeDetail">关闭</view>
+    </view>
+  </view>
+</view>

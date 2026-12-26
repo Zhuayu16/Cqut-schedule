@@ -1,0 +1,60 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="custom-page">
+  <view class="mode-tabs">
+    <view class="mode-lens {{themeEffects ? 'with-spring' : ''}}" style="transform:translateX({{mode === 'exam' ? '100%' : '0%'}})"></view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="mode-tab {{mode === 'course' ? 'active' : ''}}" data-mode="course" bindtap="switchMode">{{t.course}}</view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="mode-tab {{mode === 'exam' ? 'active' : ''}}" data-mode="exam" bindtap="switchMode">{{t.exam}}</view>
+  </view>
+
+  <view wx:if="{{mode === 'course'}}" class="form-card liquid-surface">
+    <view class="form-title">{{t.addCourse}}</view>
+    <view class="local-tip">{{t.localCourseTip}}</view>
+    <input class="field" value="{{name}}" data-field="name" bindinput="onInput" placeholder="{{t.namePlaceholder}}" />
+    <view class="field-row">
+      <input class="field half" value="{{teacher}}" data-field="teacher" bindinput="onInput" placeholder="{{t.teacher}}" />
+      <input class="field half" value="{{place}}" data-field="place" bindinput="onInput" placeholder="{{t.place}}" />
+    </view>
+    <view class="picker-grid">
+      <picker range="{{weekdays}}" value="{{dayIndex}}" data-field="dayIndex" bindchange="onPicker"><view class="picker-box">{{weekdays[dayIndex]}}</view></picker>
+      <picker range="{{periods}}" value="{{startIndex}}" data-field="startIndex" bindchange="onPicker"><view class="picker-box">{{periods[startIndex]}}</view></picker>
+      <picker range="{{durations}}" value="{{countIndex}}" data-field="countIndex" bindchange="onPicker"><view class="picker-box">{{durations[countIndex]}}</view></picker>
+      <picker range="{{parityOptions}}" value="{{parityIndex}}" data-field="parityIndex" bindchange="onPicker"><view class="picker-box">{{parityOptions[parityIndex]}}</view></picker>
+      <picker range="{{weekOptions}}" value="{{weekStartIndex}}" data-field="weekStartIndex" bindchange="onPicker"><view class="picker-box">{{t.fromWeek}} {{weekOptions[weekStartIndex]}}</view></picker>
+      <picker range="{{weekOptions}}" value="{{weekEndIndex}}" data-field="weekEndIndex" bindchange="onPicker"><view class="picker-box">{{t.toWeek}} {{weekOptions[weekEndIndex]}}</view></picker>
+    </view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary save-btn" bindtap="saveCourse">{{t.saveCourse}}</button>
+  </view>
+
+  <view wx:else class="form-card liquid-surface">
+    <view class="form-title">{{t.addExam}}</view>
+    <view class="local-tip">{{t.localExamTip}}</view>
+    <input class="field" value="{{examName}}" data-field="examName" bindinput="onInput" placeholder="{{t.examName}}" />
+    <view class="field-row">
+      <input class="field half" value="{{examPlace}}" data-field="examPlace" bindinput="onInput" placeholder="{{t.place}}" />
+      <input class="field half" value="{{examSeat}}" data-field="examSeat" bindinput="onInput" placeholder="{{t.seat}}" />
+    </view>
+    <picker mode="date" value="{{examDate}}" bindchange="onDate"><view class="picker-box wide">{{t.date}}：{{examDate}}</view></picker>
+    <view class="field-row">
+      <picker class="half" mode="time" value="{{examStart}}" data-field="examStart" bindchange="onTime"><view class="picker-box">{{t.start}} {{examStart}}</view></picker>
+      <picker class="half" mode="time" value="{{examEnd}}" data-field="examEnd" bindchange="onTime"><view class="picker-box">{{t.end}} {{examEnd}}</view></picker>
+    </view>
+    <button hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="btn-primary save-btn" bindtap="saveExam">{{t.saveExam}}</button>
+  </view>
+
+  <view wx:if="{{mode === 'course' && customCourses.length}}" class="list-card">
+    <view class="list-title">{{t.savedCourses}}</view>
+    <view class="item" wx:for="{{customCourses}}" wx:key="id">
+      <view class="item-main"><view class="item-name">{{item.name}}</view><view class="item-meta">{{item.weeksLabel}} · {{weekdays[item.day - 1]}} · {{periods[item.start - 1]}} · {{item.place || t.placeTba}}</view></view>
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="delete" data-type="course" data-id="{{item.id}}" bindtap="deleteItem">{{t.delete}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{mode === 'exam' && exams.length}}" class="list-card">
+    <view class="list-title">{{t.savedExams}}</view>
+    <view class="item" wx:for="{{exams}}" wx:key="id">
+      <view class="item-main"><view class="item-name">{{item.name}}</view><view class="item-meta">{{item.meta}}</view></view>
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="calendar" data-id="{{item.id}}" bindtap="addExamCalendar">{{t.calendar}}</view>
+      <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="delete" data-type="exam" data-id="{{item.id}}" bindtap="deleteItem">{{t.delete}}</view>
+    </view>
+  </view>
+</view>

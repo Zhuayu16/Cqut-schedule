@@ -1,0 +1,56 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="page-wrap">
+  <view class="section-tabs">
+    <view class="seg-lens {{themeEffects ? 'with-spring' : ''}}" style="transform:translateX({{section === 'bus' ? '100%' : '0%'}})"></view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="section-tab {{section === 'periods' ? 'active' : ''}}" data-section="periods" bindtap="switchSection">{{t.periods}}</view>
+    <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="section-tab {{section === 'bus' ? 'active' : ''}}" data-section="bus" bindtap="switchSection">{{t.bus}}</view>
+  </view>
+
+  <block wx:if="{{section === 'periods'}}">
+    <view class="glass-card liquid-surface">
+      <view class="card-head">
+        <view>
+          <view class="title">{{isEn ? campusLabel + ' Schedule' : campusLabel + '作息'}}</view>
+          <view class="subtitle">{{t.subtitle}}</view>
+        </view>
+        <view class="campus-options liquid-control">
+          <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="campus-choice {{campus === 'liangjiang' ? 'active' : ''}}" data-campus="liangjiang" bindtap="switchCampus">{{t.liangjiang}}</view>
+          <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="campus-choice {{campus === 'huaxi' ? 'active' : ''}}" data-campus="huaxi" bindtap="switchCampus">{{t.huaxi}}</view>
+        </view>
+      </view>
+      <view class="period-row {{item.isNext ? 'next' : ''}}" wx:for="{{periods}}" wx:key="number">
+        <view class="period-number">{{isEn ? 'Period ' + item.number : '第 ' + item.number + ' 节'}}</view>
+        <view class="period-time">
+          <view>{{item.start}} — {{item.end}}</view>
+          <view wx:if="{{item.isNext}}" class="next-badge period-badge">{{t.nextPeriod}}</view>
+        </view>
+      </view>
+      <view wx:if="{{campus === 'liangjiang'}}" class="notice">{{t.lightsOut}}</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <scroll-view scroll-x class="day-tabs" enhanced show-scrollbar="{{false}}">
+      <view class="day-tabs-inner">
+        <view hover-start-time="0" hover-stay-time="180" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="day-tab liquid-control {{busDay === item.key ? 'active' : ''}}" wx:for="{{busTabs}}" wx:key="key" data-day="{{item.key}}" bindtap="switchBusDay">{{item.label}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="glass-card bus-card liquid-surface">
+      <view class="bus-header">
+        <view class="bus-head-time">{{t.departure}}</view><view class="bus-head-route">{{t.route}}</view>
+      </view>
+      <view class="bus-row {{item.isNext ? 'next' : ''}}" wx:for="{{busRows}}" wx:key="id">
+        <view class="bus-time">
+          <view>{{item.time}}</view>
+          <view wx:if="{{item.isNext}}" class="next-badge">{{t.nextBus}}</view>
+        </view>
+        <view class="bus-route">
+          <view><text class="place">{{item.from}}</text><text class="arrow">→</text><text class="place">{{item.to}}</text></view>
+          <view wx:if="{{item.note}}" class="route-note">{{item.note}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="source-note">{{t.source}}</view>
+  </block>
+</view>

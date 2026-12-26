@@ -1,0 +1,15 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="card service-card">
+  <view class="service-title">{{isEn ? 'Campus Card' : '校园卡付款'}}</view>
+  <view class="service-hint">{{isEn ? 'Use Campus Card in the school app (知行理工) to pay. You can also copy the campus card service link.' : '付款请在学校「知行理工」App 中打开校园卡。也可以复制校园卡服务链接到浏览器。'}}</view>
+  <button class="btn-secondary" bindtap="copyLink" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Copy campus card link' : '复制校园卡入口链接'}}</button>
+</view>
+
+<!-- 数据源接入（逆向复刻） -->
+<view class="card service-card">
+  <view class="service-title">{{isEn ? 'Campus Code' : '校园码（实时付款码）'}}</view>
+  <view class="service-hint">{{isEn ? 'Dynamic payment QR refreshed every 60 seconds, same source as the school mini program.' : '与学校小程序同源的动态付款码，每 60 秒自动刷新，可直接向收银员出示。'}}</view>
+  <button class="btn-secondary" bindtap="openZxlPay" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Open campus code' : '打开校园码'}}</button>
+  <button class="btn-secondary" bindtap="openZxlHome" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}">{{isEn ? 'Campus services' : '校园服务（课表 / 二课 / 教务）'}}</button>
+</view>
+<view class="main-tab-spacer" />

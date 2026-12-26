@@ -1,0 +1,15 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="legal-page">
+  <view class="legal-card">
+    <view class="legal-title">{{document.title}}</view>
+    <view class="legal-meta">{{document.version}}</view>
+    <view class="legal-intro">{{document.intro}}</view>
+
+    <view class="legal-section" wx:for="{{document.sections}}" wx:key="title">
+      <view class="section-title">{{item.title}}</view>
+      <view class="paragraph" wx:for="{{item.paragraphs}}" wx:for-item="paragraph" wx:key="*this">{{paragraph}}</view>
+    </view>
+
+    <view class="legal-contact">{{document.contact}}</view>
+  </view>
+</view>

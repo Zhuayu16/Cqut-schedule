@@ -1,0 +1,30 @@
+.legal-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx 24rpx calc(44rpx + env(safe-area-inset-bottom));
+}
+
+.legal-card {
+  padding: 36rpx 30rpx 42rpx;
+  border: 1rpx solid var(--glass-rim);
+  border-radius: var(--glass-radius);
+  background: var(--glass-card);
+  box-shadow: var(--glass-shadow);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .legal-card {
+    background: var(--glass-card-blur);
+    -webkit-backdrop-filter: blur(28rpx) saturate(195%);
+    backdrop-filter: blur(28rpx) saturate(195%);
+  }
+}
+
+.legal-title { color: var(--glass-text); font-size: 38rpx; font-weight: 700; text-align: center; }
+.legal-meta { margin-top: 12rpx; color: var(--glass-subtle); font-size: 21rpx; text-align: center; }
+.legal-intro, .paragraph, .legal-contact { color: var(--glass-muted); font-size: 25rpx; line-height: 1.85; }
+.legal-intro { margin-top: 30rpx; }
+.legal-section { margin-top: 34rpx; }
+.section-title { margin-bottom: 14rpx; color: var(--theme-ink, #0B308E); font-size: 29rpx; font-weight: 700; }
+.paragraph + .paragraph { margin-top: 12rpx; }
+.legal-contact { margin-top: 38rpx; padding-top: 24rpx; border-top: 1rpx solid var(--glass-divider); color: var(--glass-muted); }

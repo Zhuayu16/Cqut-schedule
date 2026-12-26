@@ -1,0 +1,24 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page">
+  <view wx:if="{{!signedIn}}" class="zxl-card">
+    <view class="zxl-title">通知公告</view>
+    <view class="zxl-hint">登录后查看通知。</view>
+    <button class="zxl-btn" bindtap="goLogin">登录</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{error}}" class="zxl-err">{{error}}</view>
+    <view wx:if="{{list.length === 0 && !loading}}" class="zxl-card"><view class="zxl-hint">暂无通知</view></view>
+    <view wx:for="{{list}}" wx:key="id" class="zxl-card notice {{item.read ? '' : 'unread'}}" data-id="{{item.id}}" bindtap="open">
+      <view class="notice-title"><text wx:if="{{item.pinned}}" class="pin">置顶</text> {{item.title}}</view>
+      <view class="zxl-hint">{{item.read ? '已读' : '未读'}} · 点击查看</view>
+    </view>
+  </block>
+
+  <view wx:if="{{opened}}" class="zxl-mask" catchtouchmove="noop">
+    <view class="zxl-sheet">
+      <view class="zxl-sheet-title">{{opened.title}}</view>
+      <scroll-view scroll-y class="notice-body"><text>{{opened.content || '（无正文）'}}</text></scroll-view>
+      <view class="zxl-close" bindtap="close">关闭</view>
+    </view>
+  </view>
+</view>

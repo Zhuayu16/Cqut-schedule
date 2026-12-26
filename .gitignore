@@ -1,0 +1,25 @@
+node_modules/
+tools/uis-probe/node_modules/
+project.private.config.json
+tests/fixtures/session_cookies.json
+tests/fixtures/*_real.json
+tests/fixtures/*capture*.json
+tests/fixtures/*capture*.png
+tests/fixtures/*cookies*.txt
+tmp_*
+
+# 模拟器自动化工具的依赖与产物
+tools/automation/node_modules/
+tools/automation/shots/
+tools/automation/tmp/
+tools/automation/package-lock.json
+# 形象源图：原图 2.5MB、抠图中间产物可由脚本重新生成
+tools/xiaoli-src/cutout.png
+.DS_Store
+Thumbs.db
+
+# 公开仓库不包含以下内容（见 README「公开仓库说明」）
+# 学校统一认证的登录对接流程
+cloudfunctions/syncCloud/index.js
+# 个人收款码
+miniprogram/assets/support-code.jpg

@@ -1,0 +1,46 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page">
+  <view wx:if="{{!signedIn}}" class="zxl-card">
+    <view class="zxl-title">信息查询</view>
+    <view class="zxl-hint">登录后可检索全校教师与校领导信息。</view>
+    <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn" style="margin-top:24rpx" bindtap="goLogin">登录</button>
+  </view>
+
+  <block wx:else>
+    <view class="zxl-card">
+      <input class="zxl-input" value="{{q}}" maxlength="20" placeholder="输入姓名或院系，如：张老师" bindinput="onInput" />
+      <view wx:if="{{searching}}" class="zxl-hint">搜索中…</view>
+    </view>
+
+    <view wx:if="{{error}}" class="zxl-err">{{error}}</view>
+
+    <view wx:if="{{locked}}" class="zxl-err">校园查询服务已达到查询上限，暂时无法查看详情。</view>
+
+    <view wx:if="{{hits.length === 0 && q && !searching}}" class="zxl-ph">没有匹配的人</view>
+    <view wx:for="{{hits}}" wx:key="key" class="zxl-item" data-key="{{item.key}}" bindtap="open">
+      <view class="zxl-row" style="border-bottom:none;padding:0">
+        <text class="zxl-value" style="font-weight:600">{{item.name}}</text>
+        <text class="zxl-key">{{item.title}}</text>
+      </view>
+      <view class="zxl-hint">{{item.dept}}</view>
+    </view>
+
+    <view wx:if="{{meta}}" class="zxl-card">
+      <view class="zxl-title">{{meta.depts}} 个院系 · {{meta.staff}} 位教职工</view>
+      <view class="zxl-hint">学生 {{meta.students}} 人（本科 {{meta.undergrads}}）</view>
+    </view>
+  </block>
+
+  <view wx:if="{{person}}" class="zxl-mask" catchtouchmove="noop">
+    <view class="zxl-sheet">
+      <view class="zxl-sheet-title">{{person.name}}</view>
+      <view class="zxl-hint">{{person.title}}{{person.depts.length ? ' · ' + person.depts[0] : ''}}</view>
+      <view wx:if="{{person.roles.length}}" class="zxl-row"><text class="zxl-key">职务</text><text class="zxl-value">{{person.roles[0].title}}</text></view>
+      <view wx:if="{{person.major}}" class="zxl-row"><text class="zxl-key">专业</text><text class="zxl-value">{{person.major}}</text></view>
+      <view wx:if="{{person.supervisor}}" class="zxl-row"><text class="zxl-key">导师</text><text class="zxl-value">{{person.supervisor.name}}</text></view>
+      <view wx:if="{{person.grads > 0}}" class="zxl-row"><text class="zxl-key">指导研究生</text><text class="zxl-value">{{person.grads}} 人</text></view>
+      <view wx:for="{{person.posts}}" wx:key="post" class="zxl-row"><text class="zxl-key">{{item.dept}}</text><text class="zxl-value">{{item.post}}</text></view>
+      <view class="zxl-close" bindtap="close">关闭</view>
+    </view>
+  </view>
+</view>

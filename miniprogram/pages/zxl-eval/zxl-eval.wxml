@@ -1,0 +1,31 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page">
+  <view wx:if="{{!signedIn}}" class="zxl-card">
+    <view class="zxl-title">评教与学业评估</view>
+    <view class="zxl-hint">登录后使用。</view>
+    <button class="zxl-btn" bindtap="goLogin">登录</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{error}}" class="zxl-err">{{error}}</view>
+    <view class="zxl-card">
+      <view class="zxl-title">一键评教</view>
+      <view class="zxl-hint">{{available ? '评教通道可用' : '评教暂不可用或未到开放时间'}} · 已扫描 {{scanCount}} 项待评</view>
+      <view class="btn-row">
+        <button class="zxl-btn" loading="{{busy}}" bindtap="scan">扫描待评</button>
+        <button class="zxl-btn ghost" loading="{{busy}}" bindtap="submit">提交评教</button>
+      </view>
+      <view wx:for="{{statusRows}}" wx:key="index" class="kv"><text class="k">{{item.label}}</text><text class="v">{{item.value}}</text></view>
+      <view wx:for="{{scanRows}}" wx:key="index" class="kv"><text class="k">{{item.label}}</text><text class="v">{{item.value}}</text></view>
+      <view wx:if="{{result}}" class="zxl-hint">提交结果：{{result}}</view>
+    </view>
+    <view class="zxl-card">
+      <view class="zxl-title">学业评估</view>
+      <view class="btn-row">
+        <button class="zxl-btn" loading="{{busy}}" bindtap="loadAcademic">刷新学业数据</button>
+        <button class="zxl-btn ghost" loading="{{busy}}" bindtap="loadPlan">培养方案</button>
+      </view>
+      <view wx:for="{{academicRows}}" wx:key="index" class="kv"><text class="k">{{item.label}}</text><text class="v">{{item.value}}</text></view>
+      <view wx:for="{{planRows}}" wx:key="index" class="kv"><text class="k">{{item.label}}</text><text class="v">{{item.value}}</text></view>
+    </view>
+  </block>
+</view>

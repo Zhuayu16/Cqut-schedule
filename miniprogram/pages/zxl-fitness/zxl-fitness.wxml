@@ -1,0 +1,32 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page">
+  <view wx:if="{{!signedIn}}" class="zxl-card">
+    <view class="zxl-title">体测与报名记录</view>
+    <view class="zxl-hint">登录后查看。</view>
+    <button class="zxl-btn" bindtap="goLogin">登录</button>
+  </view>
+  <block wx:else>
+    <view class="zxl-tabs">
+      <view class="zxl-tab {{tab === 'record' ? 'active' : ''}}" data-tab="record" bindtap="switchTab">体测</view>
+      <view class="zxl-tab {{tab === 'regs' ? 'active' : ''}}" data-tab="regs" bindtap="switchTab">报名记录</view>
+    </view>
+
+    <block wx:if="{{tab === 'record'}}">
+      <view wx:if="{{error}}" class="zxl-err">{{error}}</view>
+      <view wx:if="{{loading}}" class="zxl-card"><view class="zxl-hint">正在加载体测信息…</view></view>
+      <view wx:if="{{!loading && rows.length === 0}}" class="zxl-card"><view class="zxl-hint">暂无体测数据</view></view>
+      <view wx:for="{{rows}}" wx:key="index" class="zxl-card kv"><text class="k">{{item.label}}</text><text class="v">{{item.value}}</text></view>
+    </block>
+
+    <block wx:else>
+      <view wx:if="{{regsError}}" class="zxl-err">{{regsError}}</view>
+      <view wx:if="{{regs.length === 0}}" class="zxl-card"><view class="zxl-hint">暂无报名记录</view></view>
+      <view wx:for="{{regs}}" wx:key="id" class="zxl-card">
+        <view class="reg-title">{{item.title}}</view>
+        <view class="zxl-hint">{{item.state}}{{item.closed ? ' · 已结束' : ''}}</view>
+        <view wx:for="{{item.details}}" wx:for-item="d" wx:key="*this" class="zxl-hint">{{d}}</view>
+        <button wx:if="{{item.cancellable}}" class="zxl-btn ghost" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="cancelReg">取消报名</button>
+      </view>
+    </block>
+  </block>
+</view>

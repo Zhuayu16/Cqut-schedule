@@ -1,0 +1,44 @@
+<view class="xc" style="{{keyboardTop ? 'height:calc(100% - ' + keyboardTop + 'px)' : ''}}">
+  <scroll-view class="xc-list" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}" scroll-with-animation="{{themeEffects}}">
+    <view wx:if="{{!messages.length && !pending}}" class="xc-empty">
+      <image class="xc-empty-avatar" src="/assets/xiaoli/avatar.png" mode="aspectFit" />
+      <view class="xc-empty-title">{{strings.emptyTitle}}</view>
+      <view class="xc-empty-tip">{{strings.emptyTip}}</view>
+      <view class="xc-disclose">{{strings.disclosure}}</view>
+      <view class="xc-chips">
+        <view wx:for="{{examples}}" wx:key="*this" class="xc-chip liquid-control" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" data-question="{{item}}" bindtap="onChip">{{item}}</view>
+      </view>
+    </view>
+
+    <block wx:for="{{messages}}" wx:key="id">
+      <view wx:if="{{item.role === 'user'}}" id="msg-{{item.id}}" class="xc-row xc-row-user">
+        <view class="xc-bubble xc-bubble-user" data-text="{{item.text}}" bindlongpress="copyMessage">{{item.text}}</view>
+      </view>
+      <view wx:else id="msg-{{item.id}}" class="xc-row">
+        <image class="xc-avatar {{item.face === 'happy' ? 'xc-avatar-happy' : ''}}" src="/assets/xiaoli/{{item.face || 'avatar'}}.png" mode="aspectFit" />
+        <view class="xc-col">
+          <view class="xc-bubble xc-bubble-bot {{item.error ? 'xc-error' : ''}}" data-text="{{item.text}}" bindlongpress="copyMessage">{{item.text}}</view>
+          <view wx:if="{{item.incomplete}}" class="xc-note">校园考试记录暂未获取，仅供参考。</view>
+          <view wx:if="{{item.missed}}" class="xc-note">{{item.missed}}暂时没有取到，以上回答未包含这部分。</view>
+          <view wx:if="{{item.note}}" class="xc-note">{{item.note}}</view>
+          <view wx:if="{{item.action}}" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="xc-action liquid-control" data-type="{{item.action}}" bindtap="onAction">{{item.actionText}}</view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{pending}}" id="msg-pending" class="xc-row">
+      <image class="xc-avatar xc-avatar-thinking" src="/assets/xiaoli/thinking.png" mode="aspectFit" />
+      <view class="xc-bubble xc-bubble-bot xc-typing">
+        <view class="xc-dot"></view>
+        <view class="xc-dot"></view>
+        <view class="xc-dot"></view>
+      </view>
+    </view>
+    <view class="xc-list-end"></view>
+  </scroll-view>
+
+  <view class="xc-inputbar {{embedded ? 'xc-inputbar-embedded' : ''}}">
+    <input class="xc-input" value="{{draft}}" placeholder="{{strings.placeholder}}" placeholder-class="xc-placeholder" maxlength="160" confirm-type="send" disabled="{{pending}}" adjust-position="{{false}}" cursor-spacing="16" bindinput="onInput" bindconfirm="onSend" bindkeyboardheightchange="onKeyboard" />
+    <button class="xc-send" loading="{{pending}}" disabled="{{pending || !draft}}" hover-start-time="0" hover-stay-time="160" hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" bindtap="onSend">{{strings.send}}</button>
+  </view>
+</view>

@@ -1,0 +1,109 @@
+<page-meta page-style="{{themePageStyle}}" />
+<view class="zxl-page">
+  <view wx:if="{{!signedIn}}" class="zxl-card">
+    <view class="zxl-title">二课自动化</view>
+    <view class="zxl-hint">登录后可使用二课自动签到：命中开放中的签到就自动提交。</view>
+    <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn" style="margin-top:24rpx" bindtap="goLogin">登录</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{error}}" class="zxl-err">{{error}}</view>
+
+    <!-- 状态摘要 -->
+    <view class="hero-card">
+      <view class="hero-top">
+        <text class="hero-title">{{live ? '自动签到运行中' : '自动签到未开启'}}</text>
+        <text class="hero-dot {{live ? 'on' : ''}}"></text>
+      </view>
+      <view class="hero-state">{{stateText}}</view>
+      <view class="hero-meta">
+        <text>上次检查 {{lastText}}</text>
+        <text>今日检查 {{todayText}}</text>
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="tile-row">
+      <view class="tile"><text class="tile-val">{{checkCount}}</text><text class="tile-label">检查次数</text></view>
+      <view class="tile"><text class="tile-val">{{okCount}}</text><text class="tile-label">签到成功</text></view>
+      <view class="tile"><text class="tile-val">{{failCount}}</text><text class="tile-label">未确认</text></view>
+    </view>
+
+    <view wx:if="{{gateOff}}" class="zxl-card">
+      <view class="zxl-title">全部功能已开放</view>
+      <view class="zxl-hint">当前版本不做订阅，下面的能力可直接使用。</view>
+    </view>
+
+    <!-- 二课自动签到 -->
+    <view class="zxl-card">
+      <view class="zxl-title">二课自动签到</view>
+      <view class="zxl-hint">每 5 秒一跳；有任务在跑时 10 秒、空闲时 20 秒才真正检查。命中「开放中」的签到就自动提交；单活动最多 3 次，失败后 5s / 10s / 20s 退避。</view>
+      <view class="zxl-row">
+        <text>自动签到执行器</text>
+        <switch checked="{{autoOn}}" bindchange="toggleAutoRun" color="#0b308e" />
+      </view>
+      <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn ghost" style="margin-top:16rpx" bindtap="checkOnce">立即检查一次</button>
+      <view wx:if="{{autoLogs.length}}" class="logs">
+        <view wx:for="{{autoLogs}}" wx:key="*this" class="log">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 自动抢报（本机轮询，开放瞬间拉起报名） -->
+    <view class="zxl-card">
+      <view class="zxl-title">自动抢报</view>
+      <view class="zxl-hint">每 4 秒检查一次活动列表；目标活动一变成「报名中」就立刻申请报名会话并弹出验证码，你只需填验证码即可提交（图片验证码需本人识别）。</view>
+      <view class="zxl-row">
+        <text>自动抢报</text>
+        <switch checked="{{grabOn}}" bindchange="toggleGrabRun" color="#0b308e" />
+      </view>
+      <view class="zxl-row">
+        <text>抢报范围</text>
+        <view class="grab-tabs">
+          <view class="grab-tab {{grabMode === 'all' ? 'on' : ''}}" bindtap="setGrabAll">全部开放活动</view>
+          <view class="grab-tab {{grabMode === 'single' ? 'on' : ''}}" bindtap="setGrabSingle">指定活动</view>
+        </view>
+      </view>
+      <picker wx:if="{{grabMode === 'single'}}" mode="selector" range="{{grabChoices}}" range-key="title" value="{{grabChoiceIndex}}" bindchange="onGrabPick">
+        <view class="grab-pick">{{grabTitle || '点此选择要抢的活动'}}（{{grabChoices.length}} 个可选）</view>
+      </picker>
+      <view class="zxl-hint">已命中 {{grabHits}} 次 · 上次检查 {{grabLast}}{{grabError ? ' · ' + grabError : ''}}</view>
+    </view>
+
+    <!-- 报名面板：验证码 -->
+    <view wx:if="{{signup.show}}" class="zxl-mask" catchtouchmove="noop">
+      <view class="zxl-sheet">
+        <view class="zxl-sheet-title">{{signup.title}}</view>
+        <view class="zxl-hint">请输入图片中的验证码完成报名</view>
+        <image class="captcha-img" src="{{signup.captcha}}" mode="widthFix" bindtap="refreshCaptcha" />
+        <input class="captcha-input" value="{{signup.input}}" placeholder="验证码" maxlength="12" bindinput="onCaptchaInput" />
+        <view wx:if="{{signup.error}}" class="zxl-err">{{signup.error}}</view>
+        <button class="zxl-btn" loading="{{signup.busy}}" disabled="{{signup.busy}}" bindtap="submitSignup">提交报名</button>
+        <button class="zxl-btn ghost" disabled="{{signup.busy}}" bindtap="refreshCaptcha">换一张</button>
+        <view class="zxl-close" bindtap="closeSignup">关闭</view>
+      </view>
+    </view>
+
+    <!-- 运行记录 -->
+    <view class="zxl-card">
+      <view class="zxl-title">运行记录</view>
+      <view class="zxl-chips">
+        <view wx:for="{{chips}}" wx:key="key" class="zxl-chip {{filter === item.key ? 'on' : ''}}" data-key="{{item.key}}" bindtap="setFilter">{{item.label}}</view>
+      </view>
+      <view wx:if="{{logs.length === 0}}" class="zxl-hint">暂无记录</view>
+      <view wx:for="{{logs}}" wx:key="id" class="log-row">
+        <text class="log-time">{{item.id}}</text>
+        <text class="log-kind">{{item.kind}}</text>
+        <text class="log-title">{{item.detail || item.title}}</text>
+      </view>
+      <view wx:if="{{fullLogs.length > logs.length}}" class="zxl-btn-sm ghost" style="margin-top:12rpx" bindtap="expand">{{expanded ? '收起' : '查看全部 ' + fullLogs.length + ' 条'}}</view>
+    </view>
+
+    <!-- 消息提醒 -->
+    <view class="zxl-card">
+      <view class="zxl-title">消息提醒</view>
+      <view class="zxl-hint">签到、课程消息通过订阅消息推送，不占用任何额度。</view>
+      <button hover-class="{{themeEffects ? 'tap-feedback' : 'none'}}" class="zxl-btn ghost" style="margin-top:16rpx" bindtap="subscribe">{{remindOn ? '重新授权提醒' : '开启提醒'}}</button>
+      <view wx:if="{{subscribeText}}" class="zxl-hint">{{subscribeText}}</view>
+    </view>
+  </block>
+</view>
